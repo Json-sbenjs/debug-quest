@@ -1,0 +1,29 @@
+{
+  "name": "debug-quest",
+  "version": "1.0.0",
+  "description": "DEBUG QUEST — un RPG rétro pour apprendre les langages de programmation (cartouches C++ et C)",
+  "scripts": {
+    "start": "vite --open",
+    "dev": "vite --open",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview --open",
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx scripts/verify.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0"
+  },
+  "type": "module"
+}
