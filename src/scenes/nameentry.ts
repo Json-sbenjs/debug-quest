@@ -20,6 +20,7 @@ export class NameScene implements Scene {
   private pop: (() => void) | null = null;
 
   enter(): void {
+    director.skin('titre');
     const w = el('div', { class: 'win name-win' });
     w.append(el('h2', { text: 'COMMENT T’APPELLES-TU, HÉROS ?' }));
     this.field = el('div', { class: 'name-field' });

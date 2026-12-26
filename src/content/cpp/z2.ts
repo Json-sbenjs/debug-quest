@@ -7,7 +7,7 @@ export const Z2: Zone = {
   name: 'Forêt des Fonctions',
   short: 'Fonctions',
   biome: 'forest',
-  intro: 'La **Forêt des Fonctions** ! Chaque arbre ici est un appel de fonction. Méfie-toi des copies inutiles, des variables qui se cachent… et des récursions sans fond.',
+  intro: '**Forêt des Fonctions**. Chaque tronc a sa porte, entre deux accolades : on y entre avec des paramètres, on en ressort avec un résultat. Certaines portes donnent sur la même porte. Compte tes pas, coin.',
   levels: [
     {
       id: '2-1',
@@ -601,8 +601,8 @@ export const Z2: Zone = {
       goal: 6,
       monsters: ['stackoverflow'],
       boss: {
-        taunt: ['GROOOAR ! Je suis le **GOLEM STACK OVERFLOW** !', 'Chaque appel sans retour me fait grandir… Bientôt, ta pile va DÉBORDER !'],
-        defeat: ['Ma pile… se… dépile…', 'Tous mes appels… reviennent… enfin…'],
+        taunt: ['Chut. Les blocs du dessous dorment. Ils attendent tous **ma** réponse.', 'Et moi, j’attends celle du suivant. Encore un étage… **encore un**… le plafond finira bien par céder.'],
+        defeat: ['Un `return`… quelqu’un a dit `return` ?', 'Réveillez-vous, en bas. On rentre. **Un par un.**'],
       },
       lesson: [
         { text: 'Le Golem Stack Overflow se nourrit d’appels qui ne reviennent jamais. Chaque appel occupe un peu de **pile** : trop d’appels imbriqués et… boum.' },

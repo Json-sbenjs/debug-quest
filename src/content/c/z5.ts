@@ -6,9 +6,9 @@ export const Z5: Zone = {
   id: 5,
   name: 'Grottes du Tas',
   short: 'Le tas',
-  tag: '-1 500 M',
+  tag: '−1 500 m',
   biome: 'heap',
-  intro: 'Nous entrons dans les **Grottes du Tas**, à −1 500 mètres. Ici, la mémoire se demande avec `malloc` et se rend avec `free`. Ce qui n’est jamais rendu… reste prisonnier des grottes.',
+  intro: 'Moins mille cinq cents. **Grottes du Tas**. Chaque bloc empilé ici a été demandé par un `malloc`. Prends la taille qu’il te faut, garde l’adresse, rends avec `free`. Je compte les blocs à la remontée.',
   levels: [
     {
       id: '5-1',
@@ -723,10 +723,10 @@ export const Z5: Zone = {
       monsters: ['c_heap'],
       boss: {
         taunt: [
-          'Ssshhh… Je suis la **GORGONE DU TAS** !',
-          'Chacun de mes serpents est un bloc que tu as oublié de libérer. Croise mon regard… et ta mémoire sera pétrifiée pour toujours !',
+          'Approche. Seize, trente-deux, soixante-quatre… Ils portent tous une étiquette, et **c’est toi** qui les as demandés.',
+          'Tu es remonté sans les rendre. Alors je les ai coiffés. Regarde-moi dans les yeux et dis-moi où sont tes `free`.',
         ],
-        defeat: ['Mes blocs… libérés… un par un…', 'Un malloc… un free… Tu as bien retenu la leçon, plongeur…'],
+        defeat: ['Le trente-deux s’en va… puis le soixante-quatre…', 'Un `free` pour chaque `malloc`. J’ai la tête légère. C’est étrange.'],
       },
       lesson: [
         {

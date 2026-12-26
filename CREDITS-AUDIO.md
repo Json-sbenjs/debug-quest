@@ -1,6 +1,6 @@
 # Crédits audio
 
-Toutes les musiques et tous les bruitages enregistrés du jeu sont de **Juhani Junkala** (https://juhanijunkala.com/), publiés sous licence **CC0 1.0** (domaine public : utilisation libre, y compris commerciale, sans obligation de citer l’auteur — on le cite quand même, avec plaisir).
+Sauf les dix musiques de la forge (cartouche Rust) et sept des treize musiques du ciel (cartouche JavaScript), voir plus bas, toutes les musiques et tous les bruitages enregistrés du jeu sont de **Juhani Junkala** (https://juhanijunkala.com/), publiés sous licence **CC0 1.0** (domaine public : utilisation libre, y compris commerciale, sans obligation de citer l’auteur — on le cite quand même, avec plaisir).
 
 Le texte de licence fourni par l’auteur avec chaque pack (fichier `INFO.txt`) dit : *« These music tracks have been released under CC0 creative commons license. You can do anything you want with these tunes. »* (et *« These sound effects have been released under CC0 creative commons license. »* pour les bruitages).
 
@@ -40,6 +40,47 @@ Les fichiers ont été convertis pour le jeu : volume harmonisé (-17 LUFS pour 
 | `apocalypse.mp3` | Evil3 - Apocalypse | boss final des deux cartouches |
 | `witch.mp3` | Evil4 - Witch's Lair | carte : Marais de l’Héritage (C++) |
 | `whispers.mp3` | Evil5 - Whispers From Beyond | carte : Fosse du Noyau (C) |
+
+### Musiques de la forge (cartouche Rust)
+
+Dix morceaux publiés sur OpenGameArt.org sous licence **CC0 1.0** (licence lue sur chaque page le 26 décembre 2026). Même traitement que les autres (environ -17 LUFS, MP3 80 kb/s) ; « coupé » : la boucle a été recoupée sur un nombre entier de mesures.
+
+| Fichier | Morceau d’origine | Auteur | Page | Utilisation (Rust) |
+|---|---|---|---|---|
+| `workshop.mp3` | Factory (coupé) | tamesu | https://opengameart.org/content/factory-0 | carte : Cour du Forgeron, Quai des Rebuts |
+| `steelmill.mp3` | Abandoned Steel Mill (coupé) | Spring Spring | https://opengameart.org/content/abandoned-steel-mill | carte : Fonderie |
+| `diamonds.mp3` | Mechanical Diamonds (coupé) | iamoneabe | https://opengameart.org/content/mechanical-diamonds | carte : Atelier des Prêts, Horloge des Durées |
+| `gears.mp3` | 8-bit Mechanical Complex (coupé) | HydroGene | https://opengameart.org/content/8-bit-mechanical-complex | carte : Galerie des Engrenages |
+| `terminal.mp3` | Bleak Terminal (coupé) | Ruskerdax | https://opengameart.org/content/bleak-terminal | carte : Cœur du Réacteur |
+| `forge1.mp3` | Strange Factory | MintoDog | https://opengameart.org/content/strange-factory | combats : zones 1, 3 et 6 |
+| `forge2.mp3` | Heavy Dungeon | MintoDog | https://opengameart.org/content/heavy-dungeon | combats : zones 2, 5 et 7 |
+| `forge3.mp3` | Strange Factory (Climax) | MintoDog | https://opengameart.org/content/strange-factory | combats : zones 4 et 8 |
+| `forgeboss.mp3` | Heavy Boss Battle 2 | MintoDog | https://opengameart.org/content/heavy-boss-battle-2 | boss de zone |
+| `forgefinal.mp3` | Heavy Boss Battle 1 | MintoDog | https://opengameart.org/content/heavy-boss-battle-1 | boss final |
+
+La Salle des Moules garde `mines.mp3`, et la boutique `shop.mp3`.
+
+### Musiques du ciel (cartouche JavaScript)
+
+Treize morceaux publiés sur OpenGameArt.org sous licence **CC0 1.0** (licence lue sur chaque page le 26 décembre 2026), préparés comme ceux de la forge.
+
+| Fichier | Morceau d’origine | Auteur | Page | Utilisation (JavaScript) |
+|---|---|---|---|---|
+| `sunshine.mp3` | Town3 - Sunshine Coast | Juhani Junkala | https://opengameart.org/content/jrpg-pack-2-towns | carte : Îlots des Variables, et l’introduction |
+| `hometown.mp3` | Town1 - Home Town | Juhani Junkala | https://opengameart.org/content/jrpg-pack-2-towns | carte : Moulins des Conditions |
+| `airship.mp3` | Airship (15 Melodic RPG Chiptunes, n° 11) | Aureolus_Omicron | https://opengameart.org/content/15-melodic-rpg-chiptunes | carte : Ponts des Fonctions |
+| `bazaar.mp3` | Town4 - Bazaar | Juhani Junkala | https://opengameart.org/content/jrpg-pack-2-towns | carte : Bazar des Tableaux |
+| `childhood.mp3` | Calm2 - Childhood Friends | Juhani Junkala | https://opengameart.org/content/jrpg-pack-4-calm | carte : Phare des Objets |
+| `steampunk.mp3` | Steampunk music (coupé) | bertsz | https://opengameart.org/content/steampunk-music | carte : Atelier des Prototypes |
+| `army.mp3` | Action2 - Army Approaching | Juhani Junkala | https://opengameart.org/content/jrpg-pack-5-action | carte : Tempête des Callbacks |
+| `clocktower.mp3` | Clocktower / Clockwise / Clockwork / Time Passing / Loop | KiluaBoy | https://opengameart.org/content/clocktower-clockwise-clockwork-time-passing-loop | carte : La Grande Horloge |
+| `sky1.mp3` | Sky Blue Street | MintoDog | https://opengameart.org/content/sky-blue-street | combats : zones 1, 3 et 5 |
+| `sky2.mp3` | 16-bit - Battle Theme I | HydroGene | https://opengameart.org/content/16-bit-battle-theme-i | combats : zones 2, 4 et 6 |
+| `sky3.mp3` | Determined Pursuit | Emma_MA | https://opengameart.org/content/determined-pursuit-epic-orchestra-loop | combats : zones 7 et 8 |
+| `skyboss.mp3` | Battle 1 (15 Melodic RPG Chiptunes, n° 13) | Aureolus_Omicron | https://opengameart.org/content/15-melodic-rpg-chiptunes | boss de zone |
+| `skyfinal.mp3` | Epic Boss Battle | Juhani Junkala | https://opengameart.org/content/boss-battle-music | boss final |
+
+La boutique garde `shop.mp3`.
 
 ## Bruitages (`src/audio/sfx/`)
 

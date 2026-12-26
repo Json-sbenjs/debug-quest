@@ -7,7 +7,7 @@ export const Z1: Zone = {
   name: 'Prairie des Bases',
   short: 'Bases',
   biome: 'plains',
-  intro: "Voici la **Prairie des Bases**. Les bugs d’ici sont jeunes : fautes de frappe, points-virgules oubliés, boucles qui comptent mal. Parfait pour s’échauffer, coin !",
+  intro: '**Prairie des Bases** : de l’herbe, des fleurs, un lion au bout. Les bugs y sont jeunes. Une faute de frappe, un point-virgule avalé, une boucle qui compte onze pour dix. Rien qui morde jusqu’à l’os, coin.',
   levels: [
     {
       id: '1-1',
@@ -522,10 +522,10 @@ export const Z1: Zone = {
       monsters: ['overflow'],
       boss: {
         taunt: [
-          'HA HA HA ! Je suis le **ROI OVERFLOW** !',
-          'Mes entiers débordent, mes boucles ne s’arrêtent jamais… Prépare-toi à repartir par les négatifs !',
+          'À genoux ! Tu lis **2 147 483 647** sur ma couronne ? Personne ne compte plus haut que moi.',
+          'Ne touche pas au dernier chiffre. Je t’ai dit de ne pas… **Ajoute un, pour voir. Un seul !**',
         ],
-        defeat: ['Non… mon règne… déborde…', 'Tu… connais tes types… Vérifie toujours… tes bornes…'],
+        defeat: ['Tu as ajouté un. Mon compteur… il repart en dessous de zéro…', 'Vérifie les bornes **avant** de compter. Moi, je regardais la vue.'],
       },
       lesson: [
         {

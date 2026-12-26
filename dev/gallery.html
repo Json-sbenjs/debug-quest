@@ -1,28 +1,24 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>gallery</title>
-<style>body{background:#202036;color:#fff;font:12px monospace;margin:10px} .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px} figure{margin:0;text-align:center} canvas{image-rendering:pixelated;background:#2c2c4a}</style>
-</head><body><div id="out"></div>
-<script type="module">
-import { MONSTERS, monsterCanvas } from '../src/art/monsters.ts';
-import { heroSprite, duckCanvas, ramCanvas, octoCanvas, crabCanvas, itemCanvas, iconURL } from '../src/art/sprites.ts';
-const out = document.getElementById('out');
-const row = () => { const r = document.createElement('div'); r.className = 'row'; out.append(r); return r; };
-const fig = (r, c, label) => { const f = document.createElement('figure'); f.append(c); const l = document.createElement('div'); l.textContent = label; f.append(l); r.append(f); };
-let r = row();
-for (const d of ['down','up','left','right']) for (const f of [0,1,2]) fig(r, heroSprite(d, f, 4), d+f);
-fig(r, duckCanvas(4), 'duck'); fig(r, duckCanvas(4, true), 'duck blink'); fig(r, ramCanvas(4), 'ram');
-for (const i of ['cafe','canard','trycatch','doc']) fig(r, itemCanvas(i, 4), i);
-r = row();
-for (const d of ['down','up','left','right']) for (const f of [0,1,2]) fig(r, heroSprite(d, f, 4, 'diver'), 'diver ' + d + f);
-fig(r, octoCanvas(4), 'octo'); fig(r, octoCanvas(4, true), 'octo blink'); fig(r, crabCanvas(4), 'crab');
-for (const i of ['bulle','coque','man']) fig(r, itemCanvas(i, 4), i);
-for (const n of ['cursor','down','star','starOff','heart','coin','check','cross','lock']) { const im = new Image(); im.src = iconURL(n, 4); fig(r, im, n); }
-r = row();
-// une rangée par zone et par cartouche
-let last = '';
-for (const m of MONSTERS) {
-  const key = (m.pack ?? 'cpp') + m.zone;
-  if (key !== last) { r = row(); last = key; }
-  fig(r, monsterCanvas(m, m.size ? 3 : 4), m.id);
-}
-</script></body></html>
+<html lang="fr">
+<meta charset="utf-8" />
+<title>Galerie des dessins</title>
+<style>
+  body { margin: 20px; font: 14px sans-serif; background: #8fa9b8; }
+  section { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 30px; }
+  figure { margin: 0; text-align: center; }
+  .px { image-rendering: pixelated; }
+</style>
+<body>
+  <script type="module">
+    import { MONSTERS, monsterImage } from '../src/art/monsters.ts';
+    import { artImg, loadArt } from '../src/art/px.ts';
+    const files = Object.keys(import.meta.glob('../src/art/px/**/*.png')).map((p) => p.replace(/^.*\/px\//, '').replace('.png', ''));
+    await loadArt();
+    const row = (t) => { document.body.append(Object.assign(document.createElement('h2'), { textContent: t })); return document.body.appendChild(document.createElement('section')); };
+    const fig = (r, e, t) => { const f = document.createElement('figure'); f.append(e, Object.assign(document.createElement('figcaption'), { textContent: t })); r.append(f); };
+    for (const d of ['cpp', 'c', 'commun']) { const r = row(`Dessins : ${d}`); for (const k of files.filter((f) => f.startsWith(d + '/'))) fig(r, artImg(k, 220, 180), k); }
+    const r = row('Bugs (anciens dessins tant que la zone n’est pas redessinée)');
+    for (const m of MONSTERS) fig(r, monsterImage(m, 130, 130), m.id);
+  </script>
+</body>
+</html>

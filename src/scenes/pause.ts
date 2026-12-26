@@ -7,7 +7,7 @@ import { game, ITEM_ORDER, xpForNext } from '../game/state';
 import { packById } from '../content';
 import { itemURL } from '../art/sprites';
 import { monsterImage, monstersOf } from '../art/monsters';
-import { ask, menu, overlay, toast } from '../ui/widgets';
+import { ask, md, menu, overlay, toast } from '../ui/widgets';
 import { showLesson } from './lesson';
 
 function volBar(v: number): string {
@@ -20,9 +20,9 @@ const OPT_HELP = [
   'Volume de tout le jeu.',
   'Musique de fond : écran titre, chaque monde, combats, boss.',
   'Bruitages : attaques, dégâts, apparition des bugs, menus… (un son de test joue à chaque réglage).',
-  'MUSIQUES LIBRES : musiques et bruitages de Juhani Junkala (licence CC0). SYNTHÉ MAISON : la chiptune générée par le jeu.',
+  'MUSIQUES LIBRES : musiques et bruitages de Juhani Junkala et d’autres musiciens (licence CC0). SYNTHÉ MAISON : la chiptune générée par le jeu.',
   'Vitesse d’affichage des dialogues.',
-  'Lignes et léger flou façon vieil écran cathodique.',
+  'Lignes de balayage d’un vieil écran cathodique, par-dessus les dessins.',
   '',
 ];
 
@@ -101,7 +101,7 @@ function statusPane(pane: HTMLElement): void {
   pane.innerHTML = `
     <h4>${s.name} — NIVEAU ${s.lvl}</h4>
     <div class="st-row"><span>PV</span><b>${s.hp}/${s.maxHp}</b></div>
-    <div class="st-row"><span>XP</span><div class="bar xp"><i style="width:calc(${(s.xp / xpn) * 100}% - 4px)"></i></div><b>${s.xp}/${xpn}</b></div>
+    <div class="st-row"><span>XP</span><div class="bar xp"><i style="width:calc(${(s.xp / xpn) * 100}%)"></i></div><b>${s.xp}/${xpn}</b></div>
     <div class="st-row"><span>Octets</span><b>${s.gold}</b></div>
     <div class="st-row"><span>Cartouche ${pack.name}</span><b>${cleared}/${levels.length} niveaux · ${stars}/${levels.length * 3} étoiles</b></div>
     <div class="st-row"><span>Réponses justes</span><b>${s.stats.correct} / ${total} (${acc} %)</b></div>
@@ -116,7 +116,7 @@ async function itemsPane(pane: HTMLElement): Promise<void> {
     pane.innerHTML = '<h4>OBJETS</h4>';
     const desc = el('div', { class: 'item-desc' });
     const opts = ITEM_ORDER.map((id) => ({
-      label: `<div class="item-opt"><img class="px" src="${itemURL(itemArt(id), 2)}" width="32" height="32"><span>${itemName(id)}</span><span class="cnt">x${game.save.items[id]}</span></div>`,
+      label: `<div class="item-opt"><img src="${itemURL(itemArt(id))}"><span>${itemName(id)}</span><span class="cnt">x${game.save.items[id]}</span></div>`,
       disabled: game.save.items[id] <= 0,
     }));
     const m = menu(pane, opts, { cancel: true, onMove: (i) => (desc.textContent = itemDesc(ITEM_ORDER[i])) });
@@ -167,7 +167,7 @@ async function grimoirePane(pane: HTMLElement, box: HTMLElement): Promise<void> 
     start = k;
     const { l } = entries[k];
     box.style.visibility = 'hidden';
-    await showLesson(`${l.boss ? 'BOSS' : l.id} · ${l.name.toUpperCase()}`, l.lesson);
+    await showLesson(`${l.boss ? 'BOSS' : l.id} · ${l.name}`, l.lesson);
     box.style.visibility = '';
   }
 }
@@ -182,7 +182,7 @@ async function bugdexPane(pane: HTMLElement): Promise<void> {
   const cells = MONSTERS.map((m) => {
     const c = el('div', { class: 'dex-cell' });
     const seen = s.bugdex[m.id] !== undefined;
-    const img = monsterImage(m, 1);
+    const img = monsterImage(m, 58, 58);
     if (!seen) img.style.filter = 'brightness(0)';
     c.append(img);
     grid.append(c);
@@ -196,11 +196,12 @@ async function bugdexPane(pane: HTMLElement): Promise<void> {
     const seen = s.bugdex[m.id] !== undefined;
     const n = s.bugdex[m.id] ?? 0;
     detail.innerHTML = '';
-    const big = monsterImage(m, m.size && m.size > 32 ? 2 : 3);
+    const big = monsterImage(m, 176, 176);
     if (!seen) big.style.filter = 'brightness(0)';
     detail.append(el('div', { class: 'dex-big' }, [big]), el('div', { class: 'dex-txt' }, [
       el('div', { class: 'ui dex-name', text: seen ? `N°${String(sel + 1).padStart(2, '0')} ${m.name}` : `N°${String(sel + 1).padStart(2, '0')} ???` }),
       el('div', { class: 'txt', text: seen ? m.desc : 'Bug jamais rencontré. Explore la zone ' + m.zone + ' pour le croiser.' }),
+      el('div', { class: 'txt mot', html: seen && m.mot ? md(m.mot) : '' }),
       el('div', { class: 'ui dex-count', text: seen ? `Zone ${m.zone} · ${m.g === 'pl' ? 'vaincus' : m.g === 'f' ? 'vaincue' : 'vaincu'} ${n} fois` : '' }),
     ]));
   };

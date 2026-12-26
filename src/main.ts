@@ -1,10 +1,12 @@
 // Point d'entrée de DEBUG QUEST.
-import '@fontsource/press-start-2p/latin-400.css';
-import '@fontsource/vt323/latin-400.css';
+import '@fontsource/departure-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import './styles/base.css';
 import './styles/scenes.css';
 import './styles/battle.css';
 import './styles/map.css';
+import './styles/skins.css';
+import { loadArt } from './art/px';
 import { installIcons } from './art/sprites';
 import { director } from './engine/director';
 import { input } from './engine/input';
@@ -28,11 +30,9 @@ document.getElementById('crt')!.classList.toggle('off', !game.settings.crt);
 window.addEventListener('contextmenu', (e) => e.preventDefault());
 
 const start = () => void director.go(new TitleScene(), undefined, { fade: false });
-// On force le chargement des polices pixel avant d'afficher le titre.
-const fonts = document.fonts;
-if (fonts?.load) {
-  Promise.all([fonts.load('16px "Press Start 2P"', 'DEBUG'), fonts.load('16px "PS2P Accents"', 'É'), fonts.load('16px "VT323"', 'éàç')]).then(start, start);
-} else start();
+// Polices et dessins sont chargés avant le premier écran : aucun saut de mise en page.
+const FACES = ['22px "Departure Mono"', '16px "IBM Plex Mono"'];
+void Promise.allSettled([loadArt(), ...FACES.map((f) => document.fonts.load(f, 'Éa'))]).then(start);
 
 // Accès de débogage depuis la console : window.dq
 (window as unknown as { dq: unknown }).dq = {

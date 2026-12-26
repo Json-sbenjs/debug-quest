@@ -3,6 +3,7 @@ import type { Biome } from '../content/types';
 import { noise2, hash2 } from './tiles';
 import { rng } from '../engine/util';
 
+import { drawArt } from './px';
 export const VW = 320;
 export const VH = 180;
 
@@ -109,6 +110,33 @@ const SCENES: Record<Biome, BiomeScene> = {
     layers: (c) => { volcanoCone(c); ridge(c, '#2a1214', 120, 18, 30, 71, 0.5); },
     particles: { n: 26, colors: ['#ff7a2a', '#ffd040', '#ff4a1a'], vy: [-16, -6], vx: [-4, 4], size: 1, glow: true },
   },
+  // ---------- cartouche Python : la jungle (décors provisoires) ----------
+  clearing: { sky: ['#9ad8ec', '#e8f4d0'], horizon: 149, ground: ['#7ab84a', '#64963c'], layers: () => undefined },
+  river: { sky: ['#8ad0e0', '#d8f0dc'], horizon: 149, ground: ['#4a9a7a', '#3c7e64'], layers: () => undefined },
+  canopy: { sky: ['#7ac8a0', '#d8f0b0'], horizon: 149, ground: ['#3a8a4a', '#2f713c'], layers: () => undefined },
+  village: { sky: ['#f0c878', '#fbe8b8'], horizon: 149, ground: ['#c89a5a', '#a47e49'], layers: () => undefined },
+  ruins: { sky: ['#c8c0a0', '#f0e4c4'], horizon: 149, ground: ['#a89a78', '#897e62'], layers: () => undefined },
+  falls: { sky: ['#8ac8d8', '#e0f4f0'], horizon: 149, ground: ['#4a90a0', '#3c7683'], layers: () => undefined },
+  temple: { sky: ['#f0a050', '#fbdc90'], horizon: 149, ground: ['#c8a04a', '#a4833c'], layers: () => undefined },
+  sanctum: { sky: ['#3a3a78', '#d88a70'], horizon: 149, ground: ['#4a5a8a', '#3c4971'], layers: () => undefined },
+  // ---------- cartouche JavaScript : les îles du ciel (décors provisoires) ----------
+  skyisle: { sky: ['#8cc8ec', '#e4f4fc'], horizon: 149, ground: ['#7cb85c', '#64a04c'], layers: () => undefined },
+  windmill: { sky: ['#a0d0e8', '#f8ecc8'], horizon: 149, ground: ['#d8b85c', '#c09c48'], layers: () => undefined },
+  bridges: { sky: ['#90bce0', '#ecf0f4'], horizon: 149, ground: ['#a08868', '#846c50'], layers: () => undefined },
+  bazaar: { sky: ['#f0b888', '#fce8c0'], horizon: 149, ground: ['#d88c6c', '#b87054'], layers: () => undefined },
+  lighthouse: { sky: ['#34406c', '#a0a8d0'], horizon: 149, ground: ['#707ca8', '#58648c'], layers: () => undefined },
+  workshop: { sky: ['#c8a078', '#f0dcb0'], horizon: 149, ground: ['#a87850', '#8c603c'], layers: () => undefined },
+  storm: { sky: ['#2c3450', '#78849c'], horizon: 149, ground: ['#4c5870', '#3c465c'], layers: () => undefined },
+  clocktower: { sky: ['#403460', '#e0a888'], horizon: 149, ground: ['#8c7ca0', '#706084'], layers: () => undefined },
+  // ---------- cartouche Rust : la forge (toujours redessinée, voir NEUFS) ----------
+  cour: { sky: ['#07070e', '#1e1e30'], horizon: 149, ground: ['#32314a', '#1e1e30'], layers: () => undefined },
+  fonderie: { sky: ['#06080e', '#172430'], horizon: 149, ground: ['#25394a', '#172430'], layers: () => undefined },
+  prets: { sky: ['#040b0b', '#132c29'], horizon: 149, ground: ['#1f473f', '#132c29'], layers: () => undefined },
+  moules: { sky: ['#0b0907', '#32291c'], horizon: 149, ground: ['#4f412c', '#32291c'], layers: () => undefined },
+  quai: { sky: ['#05060f', '#171e40'], horizon: 149, ground: ['#283262', '#171e40'], layers: () => undefined },
+  engrenages: { sky: ['#070803', '#232912'], horizon: 149, ground: ['#3a431e', '#232912'], layers: () => undefined },
+  horloge: { sky: ['#08080d', '#282b3a'], horizon: 149, ground: ['#43475a', '#282b3a'], layers: () => undefined },
+  reacteur: { sky: ['#050306', '#22121f'], horizon: 149, ground: ['#391d34', '#22121f'], layers: () => undefined },
   // ---------- cartouche C : la plongée ----------
   lagoon: {
     sky: ['#8ae8f4', '#4ac0dc', '#2296c0', '#14709c'], horizon: 120, ground: ['#e8d8a8', '#d6c492'],
@@ -687,14 +715,398 @@ function volcanoCone(c: CanvasRenderingContext2D): void {
   }
 }
 
+type Ctx = CanvasRenderingContext2D;
+/** Un pixel de dessin (une demi-unité du fond), calé sur la grille. */
+function dot(ctx: Ctx, x: number, y: number, c: string, w = 1, h = 1): void {
+  ctx.fillStyle = c;
+  ctx.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, w / 2, h / 2);
+}
+
+/** Bulles : petits anneaux de pixels qui montent en ondulant. */
+class Bubbles {
+  private b: { x: number; y: number; r: number; v: number; ph: number }[] = [];
+  constructor(n: number, private top: number, seed = 5) {
+    const R = rng(seed);
+    for (let i = 0; i < n; i++) this.b.push({ x: R() * VW, y: top + R() * (VH - top), r: 1 + Math.floor(R() * R() * 4), v: 5 + R() * 9, ph: R() * 6 });
+  }
+
+  draw(ctx: Ctx, dt: number, t: number): void {
+    for (const q of this.b) {
+      q.y -= q.v * dt;
+      if (q.y < this.top) q.y = VH + 5;
+      const x = q.x + Math.sin(t * 1.6 + q.ph) * 1.6;
+      const c = q.r > 1 ? '#66ccec' : '#2484cc';
+      const e = q.r;
+      for (let a = -e + 1; a < e; a++) {
+        dot(ctx, x + a / 2, q.y - e / 2, c);
+        dot(ctx, x + a / 2, q.y + e / 2, c);
+        dot(ctx, x - e / 2, q.y + a / 2, c);
+        dot(ctx, x + e / 2, q.y + a / 2, c);
+      }
+      if (e > 2) dot(ctx, x - e / 4, q.y - e / 4, '#dcfcff');
+    }
+  }
+}
+
+/** Poussières qui dérivent et scintillent : pollen du Royaume, plancton des Abysses. */
+class Motes {
+  private p: { x: number; y: number; vx: number; vy: number; c: string; ph: number }[] = [];
+  constructor(n: number, cols: string[], private y0: number, v: [number, number], private size: number, seed = 3) {
+    const R = rng(seed);
+    for (let i = 0; i < n; i++) this.p.push({ x: R() * VW, y: y0 + R() * (VH - y0), vx: v[0] * (0.4 + R()), vy: v[1] * (R() - 0.35), c: cols[i % cols.length], ph: R() * 6 });
+  }
+
+  draw(ctx: Ctx, dt: number, t: number): void {
+    for (const q of this.p) {
+      q.x += q.vx * dt;
+      q.y += (q.vy + Math.sin(t + q.ph) * 1.5) * dt;
+      if (q.x > VW) q.x -= VW;
+      if (q.x < 0) q.x += VW;
+      if (q.y > VH) q.y = this.y0;
+      if (q.y < this.y0) q.y = VH;
+      if (Math.sin(t * 2 + q.ph * 3) > -0.6) dot(ctx, q.x, q.y, q.c, this.size, this.size);
+    }
+  }
+}
+
+const POISSON = ['..xx..x', '.xxxxxx', 'xoxxxx.', '.xxxxxx', '..xx..x'];
+function banc(ctx: Ctx, t: number, seed: number, n: number, y0: number, v: number, col = '#2484cc'): void {
+  for (let i = 0; i < n; i++) {
+    const w = VW + 40;
+    const x = (((hash2(i, seed, 1) * 34 + t * v) % w) + w) % w - 20;
+    const y = y0 + hash2(i, seed, 2) * 16 + Math.sin(t * 1.4 + i) * 1.5;
+    POISSON.forEach((l, j) => [...l].forEach((c, a) => {
+      if (c !== '.') dot(ctx, x + (v < 0 ? a : 6 - a) / 2, y + j / 2, c === 'o' ? '#ffe14a' : col);
+    }));
+  }
+}
+
+/** Décors redessinés, par biome. Les autres gardent l'ancien décor, plus grossier. */
+const NEUFS: Partial<Record<Biome, (boss: boolean) => (ctx: Ctx, dt: number, t: number) => void>> = {
+  plains: () => {
+    const pollen = new Motes(40, ['#fff0c4', '#9be36a', '#ffc23c'], 84, [7, 5], 2);
+    return (ctx, dt, t) => {
+      const full = { anchor: 'corner' as const };
+      drawArt(ctx, 'cpp/d-ciel', 0, 0, full);
+      const x = -((t * 3) % VW);
+      drawArt(ctx, 'cpp/d-nuages', x, 34, full);
+      drawArt(ctx, 'cpp/d-nuages', x + VW, 34, full);
+      drawArt(ctx, 'cpp/d-sol', 0, 50, full);
+      pollen.draw(ctx, dt, t);
+    };
+  },
+  forest: () => {
+    const feuilles = new Motes(34, ['#ff8878', '#d83c74', '#ffc890'], 10, [-9, 16], 3, 11);
+    const lucioles = new Motes(22, ['#7cf4d8', '#ffd84a'], 96, [3, 4], 2, 6);
+    return (ctx, dt, t) => {
+      const full = { anchor: 'corner' as const };
+      drawArt(ctx, 'cpp/d2-foret', 0, 0, full);
+      lucioles.draw(ctx, dt, t);
+      // la voûte respire d'un ou deux pixels
+      drawArt(ctx, 'cpp/d2-feuillage', 0, -0.5 + Math.sin(t * 0.9) * 0.75, full);
+      feuilles.draw(ctx, dt, t);
+    };
+  },
+  cave: () => {
+    const air = new Motes(30, ['#d0f0ff', '#74b4f0', '#ffb43c'], 20, [2, 5], 3);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'cpp/d3-fond', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  citadel: () => {
+    const air = new Motes(26, ['#e02c44', '#ff8a2c', '#ffffff'], 10, [-9, 11], 3, 5);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'cpp/d4-fond', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  swamp: () => {
+    const air = new Motes(30, ['#f8f0b0', '#fffcd0', '#b4f45c'], 70, [3, -3], 2, 8);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'cpp/d5-fond', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  harbor: () => {
+    const air = new Motes(14, ['#ffffff', '#b8f0f0'], 100, [6, -2], 2, 4);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'cpp/d6-fond', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  snow: () => {
+    const air = new Motes(90, ['#ffffff', '#d4e0ff', '#98a8e8'], 0, [-7, 17], 2, 6);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'cpp/d7-fond', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  volcano: () => {
+    const air = new Motes(54, ['#ffd444', '#ff7a1c', '#c02c20'], 0, [4, -16], 2, 9);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'cpp/d8-fond', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  reef: () => {
+    const b = new Bubbles(14, 8, 9);
+    const plancton = new Motes(80, ['#86ecc0', '#2cb098', '#ff8a5c'], 10, [-3, 4], 1, 7);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d2-recif', 0, 0, { anchor: 'corner', t });
+      plancton.draw(ctx, dt, t);
+      banc(ctx, t, 4, 7, 52, 11, '#ff8a5c');
+      banc(ctx, t, 9, 5, 104, -8, '#2cb098');
+      b.draw(ctx, dt, t);
+    };
+  },
+  wreck: () => {
+    const b = new Bubbles(12, 8, 21);
+    const poussiere = new Motes(60, ['#6a5048', '#b0743c', '#343850'], 10, [-2, 3], 1, 13);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d3-epave', 0, 0, { anchor: 'corner', t });
+      poussiere.draw(ctx, dt, t);
+      banc(ctx, t, 14, 6, 40, 9, '#b0743c');
+      b.draw(ctx, dt, t);
+    };
+  },
+  kelp: () => {
+    const b = new Bubbles(8, 8, 22);
+    const spores = new Motes(70, ['#7cac28', '#c8e054', '#3a7820'], 10, [-3, 4], 1, 14);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d4-varech', 0, 0, { anchor: 'corner', t });
+      spores.draw(ctx, dt, t);
+      banc(ctx, t, 19, 5, 66, -7, '#7cac28');
+      b.draw(ctx, dt, t);
+    };
+  },
+  heap: () => {
+    const eclats = new Motes(46, ['#a454d0', '#6830a0', '#dc94f0'], 20, [2, -5], 1, 15);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d5-tas', 0, 0, { anchor: 'corner', t });
+      eclats.draw(ctx, dt, t);
+    };
+  },
+  sunken: () => {
+    const neige = new Motes(60, ['#4a6a88', '#80a0b8', '#2a3e58'], 0, [-2, 9], 1, 16);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d6-cite', 0, 0, { anchor: 'corner', t });
+      banc(ctx, t, 24, 4, 50, 5, '#4a6a88');
+      neige.draw(ctx, dt, t);
+    };
+  },
+  vents: () => {
+    const braises = new Motes(60, ['#ec6e14', '#ffb83c', '#ac320e'], 10, [4, -16], 1, 17);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d7-cheminees', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  trench: () => {
+    const bruit = new Motes(26, ['#1c90d8', '#3af0f0', '#ff4a9c'], 10, [1, 3], 1, 18);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d8-fosse', 0, 0, { anchor: 'corner', t });
+      bruit.draw(ctx, dt, t);
+    };
+  },
+  skyisle: (boss) => {
+    const brins = boss ? new Motes(18, ['#7cffb0', '#ffc02c', '#5e74a8'], 20, [2, -5], 1, 31) : new Motes(26, ['#d8e84c', '#98b010', '#f0e4c8'], 60, [12, 3], 1, 31);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-hangar' : 'js/d-ilots', 0, 0, { anchor: 'corner', t });
+      brins.draw(ctx, dt, t);
+    };
+  },
+  windmill: (boss) => {
+    const air = boss ? new Motes(18, ['#ffe8a0', '#ffc02c', '#b8904c'], 20, [5, 6], 1, 62) : new Motes(26, ['#fff4c0', '#e8c060', '#ffffff'], 60, [14, 2], 1, 62);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-b2' : 'js/d-z2', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  bridges: (boss) => {
+    const air = boss ? new Motes(18, ['#d8fff4', '#8ccccc', '#5cb05c'], 20, [2, 9], 1, 63) : new Motes(26, ['#ffffff', '#d8f4ec', '#a8dcd4'], 60, [5, 6], 1, 63);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-b3' : 'js/d-z3', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  bazaar: (boss) => {
+    const air = boss ? new Motes(18, ['#ffc02c', '#e4b8ff', '#ff947c'], 20, [3, -5], 1, 64) : new Motes(26, ['#ffe8a0', '#ffb060', '#ffffff'], 60, [5, -5], 1, 64);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-b4' : 'js/d-z4', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  lighthouse: (boss) => {
+    const air = boss ? new Motes(18, ['#fff4a0', '#c0d4ec', '#8498c0'], 20, [2, -4], 1, 65) : new Motes(26, ['#ffffff', '#fff4c8', '#d8ecf4'], 60, [9, -2], 1, 65);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-b5' : 'js/d-z5', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  workshop: (boss) => {
+    const air = boss ? new Motes(18, ['#ff9a3c', '#ffc02c', '#7cffb0'], 20, [3, -10], 1, 66) : new Motes(26, ['#ffd890', '#f0a868', '#fff4dc'], 60, [5, -7], 1, 66);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-b6' : 'js/d-z6', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  storm: (boss) => {
+    const air = boss ? new Motes(18, ['#a0f0ff', '#ffe04c', '#a878dc'], 20, [4, -9], 1, 67) : new Motes(26, ['#a0f0ff', '#8c9ccc', '#ffffff'], 60, [-6, 12], 1, 67);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-b7' : 'js/d-z7', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  clocktower: (boss) => {
+    const air = boss ? new Motes(18, ['#ffc02c', '#7cffb0', '#ff9c9c'], 20, [2, -6], 1, 68) : new Motes(26, ['#fff0d4', '#ffc8d8', '#d8c8ff'], 60, [4, -4], 1, 68);
+    return (ctx, dt, t) => {
+      drawArt(ctx, boss ? 'js/d-b8' : 'js/d-z8', 0, 0, { anchor: 'corner', t });
+      air.draw(ctx, dt, t);
+    };
+  },
+  clearing: () => {
+    const pollen = new Motes(30, ['#fffbd8', '#f8f0a0', '#ffffff'], 60, [6, -4], 1, 23);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-clairiere', 0, 0, { anchor: 'corner', t });
+      pollen.draw(ctx, dt, t);
+    };
+  },
+  river: () => {
+    const eclats = new Motes(26, ['#fffbe8', '#ffe8b0', '#c8f4e4'], 60, [9, -2], 1, 29);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-fleuve', 0, 0, { anchor: 'corner', t });
+      eclats.draw(ctx, dt, t);
+    };
+  },
+  canopy: () => {
+    const grains = new Motes(30, ['#fffbd8', '#d8f4a0', '#ffffff'], 60, [5, -5], 1, 31);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-canopee', 0, 0, { anchor: 'corner', t });
+      grains.draw(ctx, dt, t);
+    };
+  },
+  village: () => {
+    const grains = new Motes(24, ['#fff4c0', '#ffdc8c', '#ffffff'], 60, [6, -4], 1, 32);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-village', 0, 0, { anchor: 'corner', t });
+      grains.draw(ctx, dt, t);
+    };
+  },
+  ruins: () => {
+    const grains = new Motes(26, ['#ffffff', '#e8f0dc', '#d0dcd0'], 60, [8, -1], 1, 33);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-ruines', 0, 0, { anchor: 'corner', t });
+      grains.draw(ctx, dt, t);
+    };
+  },
+  falls: () => {
+    const grains = new Motes(34, ['#ffffff', '#e0fcf4', '#b8ecec'], 60, [4, 7], 1, 34);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-cascades', 0, 0, { anchor: 'corner', t });
+      grains.draw(ctx, dt, t);
+    };
+  },
+  temple: () => {
+    const grains = new Motes(26, ['#fff0a0', '#ffdc5c', '#fffbe0'], 60, [5, -6], 1, 35);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-temple', 0, 0, { anchor: 'corner', t });
+      grains.draw(ctx, dt, t);
+    };
+  },
+  sanctum: () => {
+    const grains = new Motes(24, ['#fff490', '#ffdc5c', '#ffc0dc'], 60, [4, -3], 1, 36);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'py/d-sanctuaire', 0, 0, { anchor: 'corner', t });
+      grains.draw(ctx, dt, t);
+    };
+  },
+  cour: () => {
+    const braises = new Motes(26, ['#ff7a10', '#ffb52c', '#dc3c0c'], 40, [5, -14], 1, 19);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-cour', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  fonderie: () => {
+    const braises = new Motes(22, ['#ff7a10', '#ffe878', '#dc3c0c'], 40, [4, -10], 1, 20);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-fonderie', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  prets: () => {
+    const braises = new Motes(18, ['#ff7a10', '#ffe878', '#dc3c0c'], 40, [4, -10], 1, 21);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-prets', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  moules: () => {
+    const braises = new Motes(16, ['#ff7a10', '#ffe878', '#dc3c0c'], 40, [4, -9], 1, 22);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-moules', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  quai: () => {
+    const braises = new Motes(18, ['#ff7a10', '#ffe878', '#dc3c0c'], 40, [9, -12], 1, 23);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-quai', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  engrenages: () => {
+    const braises = new Motes(18, ['#ff7a10', '#ffe878', '#dc3c0c'], 40, [4, -10], 1, 24);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-galerie', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  horloge: () => {
+    const braises = new Motes(16, ['#ff7a10', '#ffe878', '#dc3c0c'], 40, [4, -10], 1, 25);
+    const neige = new Motes(26, ['#eef2f6', '#a4aabc'], 14, [-7, 9], 1, 70);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-horloge', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+      neige.draw(ctx, dt, t);
+    };
+  },
+  reacteur: () => {
+    const braises = new Motes(28, ['#ff7a10', '#ffe878', '#dc3c0c'], 40, [5, -15], 1, 26);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'rs/d-reacteur', 0, 0, { anchor: 'corner', t });
+      braises.draw(ctx, dt, t);
+    };
+  },
+  lagoon: () => {
+    const b = new Bubbles(16, 8);
+    const plancton = new Motes(70, ['#66ccec', '#2484cc', '#ffa6c8'], 10, [-2, 3], 1);
+    return (ctx, dt, t) => {
+      drawArt(ctx, 'c/d-lagon', 0, 0, { anchor: 'corner', t });
+      plancton.draw(ctx, dt, t);
+      banc(ctx, t, 3, 5, 100, 7);
+      banc(ctx, t, 8, 4, 42, -9);
+      b.draw(ctx, dt, t);
+    };
+  },
+};
+
 export class Backdrop {
+  private vec: ((ctx: CanvasRenderingContext2D, dt: number, t: number) => void) | null = null;
   private base: HTMLCanvasElement;
   private parts: Particle[] = [];
   private cfg: BiomeScene;
 
-  constructor(biome: Biome) {
+  /** `boss` : certaines zones (JavaScript) ont une salle à part pour leur boss. */
+  constructor(biome: Biome, boss = false) {
     this.cfg = SCENES[biome];
     this.base = document.createElement('canvas');
+    const make = NEUFS[biome];
+    if (make) {
+      this.vec = make(boss);
+      return;
+    }
     this.base.width = VW;
     this.base.height = VH;
     const ctx = this.base.getContext('2d')!;
@@ -740,6 +1152,8 @@ export class Backdrop {
   }
 
   draw(ctx: CanvasRenderingContext2D, dt: number, t: number): void {
+    if (this.vec) return this.vec(ctx, dt, t);
+    ctx.imageSmoothingEnabled = false;
     ctx.drawImage(this.base, 0, 0);
     this.cfg.anim?.(ctx, t);
     for (const q of this.parts) {
@@ -774,61 +1188,26 @@ export class Backdrop {
   }
 }
 
-/** Ciel étoilé + montagnes qui défilent (écran titre). */
+/** Coupe du monde des écrans communs : le Royaume du C++ au-dessus de l'eau, les Abysses du C en dessous. */
 export class TitleBackdrop {
-  private far: HTMLCanvasElement;
-  private near: HTMLCanvasElement;
-  private sky: HTMLCanvasElement;
-  private stars: { x: number; y: number; ph: number }[] = [];
+  private bubbles = new Bubbles(18, 98, 8);
+  private last = 0;
 
-  constructor() {
-    this.sky = document.createElement('canvas');
-    this.sky.width = VW;
-    this.sky.height = VH;
-    const sctx = this.sky.getContext('2d')!;
-    const img = sctx.createImageData(VW, VH);
-    ditherSky(img, ['#05040c', '#120c2e', '#2a1a5a', '#5a2a7a', '#a8487a'], 0, VH);
-    sctx.putImageData(img, 0, 0);
-    const R = rng(42);
-    for (let i = 0; i < 70; i++) this.stars.push({ x: Math.floor(R() * VW), y: Math.floor(R() * 110), ph: R() * 6 });
-    // Crête qui boucle sans couture sur VW pixels : mélange n(x) et n(x - VW).
-    const mk = (color: string, base: number, amp: number, freq: number, seed: number) => {
-      const cv = document.createElement('canvas');
-      cv.width = VW;
-      cv.height = VH;
-      const c = cv.getContext('2d')!;
-      c.fillStyle = color;
-      const n = (x: number) => noise2(x / freq, 0.5, seed) * 0.7 + noise2(x / (freq / 3), 1.5, seed + 1) * 0.3;
-      for (let x = 0; x < VW; x++) {
-        const f = x / VW;
-        const v = n(x) * (1 - f) + n(x - VW) * f;
-        const h = Math.round(base - v * amp);
-        c.fillRect(x, h, 1, VH - h);
-      }
-      return cv;
-    };
-    this.far = mk('#2a1a4a', 132, 60, 60, 5);
-    this.near = mk('#160e2a', 156, 40, 34, 9);
-  }
-
-  draw(ctx: CanvasRenderingContext2D, t: number): void {
-    ctx.drawImage(this.sky, 0, 0);
-    for (const s of this.stars) {
-      const b = Math.sin(t * 2 + s.ph);
-      if (b < -0.6) continue;
-      ctx.fillStyle = b > 0.7 ? '#ffffff' : '#a8a8ff';
-      ctx.fillRect(s.x, s.y, 1, 1);
+  /** `cast` : les personnages sont en scène (écran titre). */
+  draw(ctx: Ctx, t: number, cast = false): void {
+    const dt = Math.min(0.1, Math.max(0, t - this.last));
+    this.last = t;
+    drawArt(ctx, 'commun/titre', 0, 0, { anchor: 'corner' });
+    // reflets qui filent sur la ligne d'eau
+    for (let i = 0; i < 26; i++) {
+      const x = (hash2(i, 1, 4) * VW + t * (3 + hash2(i, 2, 4) * 5)) % VW;
+      dot(ctx, x, 93 + Math.floor(hash2(i, 3, 4) * 6), '#66ccec', 4 + Math.floor(hash2(i, 4, 4) * 12));
     }
-    const ox1 = Math.floor((t * 6) % VW);
-    const ox2 = Math.floor((t * 16) % VW);
-    ctx.drawImage(this.far, -ox1, 0);
-    ctx.drawImage(this.far, VW - ox1, 0);
-    ctx.drawImage(this.near, -ox2, 0);
-    ctx.drawImage(this.near, VW - ox2, 0);
-    ctx.fillStyle = '#0c0818';
-    ctx.fillRect(0, 160, VW, 20);
-    ctx.fillStyle = '#2a1e48';
-    const off = Math.floor(t * 30) % 8;
-    for (let x = 0; x < VW + 8; x += 8) ctx.fillRect(x - off, 160, 4, 1);
+    banc(ctx, t, 5, 6, 116, 8);
+    if (cast) {
+      drawArt(ctx, 'c/octet', 236, 164 + Math.sin(t * 1.1) * 2.5, { t });
+      drawArt(ctx, 'cpp/canardo', 178, 93.5 + Math.round(Math.sin(t * 1.7)) / 2, { t });
+    }
+    this.bubbles.draw(ctx, dt, t);
   }
 }

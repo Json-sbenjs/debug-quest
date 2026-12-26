@@ -3,7 +3,7 @@ import { audio } from '../engine/audio';
 import { el, pick } from '../engine/util';
 import { game, ITEMS, ITEM_ORDER } from '../game/state';
 import { itemURL } from '../art/sprites';
-import { menu, overlay, portraitCanvas, say, toast } from '../ui/widgets';
+import { menu, overlay, portrait, say, toast } from '../ui/widgets';
 import { bgm, itemArt, itemDesc, itemName, theme } from '../game/theme';
 
 const MAX = 9;
@@ -16,7 +16,7 @@ export async function openShop(zone = 0): Promise<void> {
   const box = el('div', { class: 'win shop-win' });
   const head = el('div', { class: 'shop-head ui' });
   const port = el('div', { class: 'shop-port' });
-  const face = portraitCanvas('merchant', false, 3);
+  const face = portrait('merchant', 280, 300);
   if (face) port.append(face);
   const list = el('div', { class: 'shop-list' });
   const desc = el('div', { class: 'shop-desc txt' });
@@ -30,7 +30,7 @@ export async function openShop(zone = 0): Promise<void> {
       const it = ITEMS[id];
       const own = game.save.items[id];
       return {
-        label: `<div class="item-opt"><img class="px" src="${itemURL(itemArt(id), 2)}" width="32" height="32"><span>${itemName(id)}</span><span class="price">${it.price}</span><span class="cnt">x${own}</span></div>`,
+        label: `<div class="item-opt"><img src="${itemURL(itemArt(id))}"><span>${itemName(id)}</span><span class="price">${it.price}</span><span class="cnt">x${own}</span></div>`,
       };
     });
     const m = menu(list, opts, { cancel: true, start: sel, onMove: (i) => {

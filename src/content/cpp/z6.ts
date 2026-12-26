@@ -7,7 +7,7 @@ export const Z6: Zone = {
   name: 'Port des Conteneurs',
   short: 'STL',
   biome: 'harbor',
-  intro: 'Bienvenue au **Port des Conteneurs** ! Ici, on range tout dans des `std::vector`, des `std::map`, des `std::set`… Attention aux itérateurs invalides qui rôdent sur les quais.',
+  intro: 'Le **Port des Conteneurs**. Tout est rangé dans des caisses, et la grue tient `v[i]`. Avant de poser la main sur une caisse, vérifie qu’elle n’a pas bougé, coin.',
   levels: [
     {
       id: '6-1',
@@ -520,8 +520,14 @@ export const Z6: Zone = {
       goal: 6,
       monsters: ['kraken'],
       boss: {
-        taunt: ['BLUBLUBLU… Je suis le **KRAKEN DES ITÉRATEURS** !', 'Un `push_back`, et pouf : tous tes itérateurs pointent dans le vide !'],
-        defeat: ['Mes tentacules… `erase_if`… non…', 'Tu… vérifies… tes clés… avant d’y toucher…'],
+        taunt: [
+          'Tu avais noté où était ta caisse ? Bien. Regarde.',
+          'Je suis le **KRAKEN DES ITÉRATEURS**. Un `push_back`, et je déménage tout le quai. Garde tes flèches, elles ne montrent plus rien.',
+        ],
+        defeat: [
+          '`erase_if`… tu ne les as pas… touchés un par un…',
+          'Et tu as cherché la clé… avant de l’ouvrir… Je lâche tout…',
+        ],
       },
       lesson: [
         { text: 'Le Kraken des Itérateurs a un tentacule pour chaque conteneur du port. Son arme : invalider tes itérateurs au pire moment.' },

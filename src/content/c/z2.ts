@@ -6,9 +6,9 @@ export const Z2: Zone = {
   id: 2,
   name: 'Récif des Fonctions',
   short: 'Fonctions',
-  tag: '-80 M',
+  tag: '−80 m',
   biome: 'reef',
-  intro: 'Voici le **Récif des Fonctions**, à −80 mètres. Chaque corail est une fonction : prototypes, paramètres, portée… Et n’oublie jamais qu’en C, tout passe **par valeur**, moussaillon !',
+  intro: 'Quatre-vingts mètres, fond de corail. **Récif des Fonctions**. On annonce chaque corail avant d’y toucher. Ce que tu lui donnes, il le recopie : ton original reste à la surface.',
   levels: [
     {
       id: '2-1',
@@ -808,10 +808,10 @@ export const Z2: Zone = {
       monsters: ['c_serpent'],
       boss: {
         taunt: [
-          'Sssss… Je suis le **SERPENT DE PILE** !',
-          'Chacun de mes anneaux est un appel de fonction. Une récursion sans fin, et je m’allonge… jusqu’à faire exploser ta pile !',
+          'Un anneau par appel. Tu entendsss ? Je viens encore d’en poser un.',
+          'On m’a dit de m’arrêter à zéro. Personne ne l’a **écrit**. Alors je dessscends : moins un, moins deux…',
         ],
-        defeat: ['Mes anneaux… se dépilent…', 'Tu as trouvé… mon cas de base… Sssss…'],
+        defeat: ['`if (n == 0)`… C’était donc sssi court.', 'Je me déroule. Le dernier posé part le premier.'],
       },
       lesson: [
         {

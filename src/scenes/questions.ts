@@ -18,6 +18,8 @@ export interface QHosts {
 export interface QUI {
   readonly hasCode: boolean;
   readonly lines: number;
+  /** Fenêtre de code de la question, s'il y en a une. */
+  readonly cv?: CodeView;
   result: Promise<boolean>;
   duck(): string | null;
   reveal(correct: boolean): string;
@@ -35,19 +37,29 @@ const TYPE_LABEL: Record<Question['type'], string> = {
 
 const LETTERS = 'ABCDEFGH';
 
+/** Exception non rattrapée : fin du traceback Python (appels résumés par « … ») ou erreur de Node. */
+export function traceback(raises: string): string {
+  if (theme().compile.node) return `Uncaught ${raises}`;
+  return `Traceback (most recent call last):\n  …\n${raises}`;
+}
+
 /** Ce que le petit terminal affiche une fois la réponse donnée. */
 function runResult(q: Question): { text: string; kind: 'out' | 'err'; cmd?: string } | null {
   const v = q.verify;
   if (q.type === 'output') return { text: q.choices[q.answer], kind: 'out' };
   if (q.type === 'input') return { text: q.answer[0], kind: 'out' };
   if (q.type === 'bug') {
+    if (v?.compileError && theme().compile.node) return { text: `${theme().compile.file}:${q.answer}\n${v.raises ?? 'SyntaxError: Unexpected token'}`, kind: 'err' };
+    if (v?.compileError && theme().compile.script) return { text: `  File "${theme().compile.file}", line ${q.answer}\n${v.raises ?? 'SyntaxError: invalid syntax'}`, kind: 'err' };
+    if (v?.raises) return { text: traceback(v.raises), kind: 'err' };
     if (v?.compileError) return { text: 'error: la compilation échoue (voir la ligne en rouge)', kind: 'err' };
     if (v?.sanitize) return { text: 'runtime error: le sanitizer a détecté une erreur mémoire ou un comportement indéfini !', kind: 'err', cmd: theme().compile.sanitize };
     if (v?.fix && v.expect !== undefined) return { text: v.expect, kind: 'out', cmd: `${theme().compile.run}   # version corrigée` };
     return null;
   }
   if (!q.code && q.type !== 'order') return null;
-  if (v?.compileError) return { text: 'error: la compilation échoue', kind: 'err' };
+  if (v?.compileError) return { text: theme().compile.script ? v.raises ?? 'SyntaxError' : 'error: la compilation échoue', kind: 'err' };
+  if (v?.raises) return { text: traceback(v.raises), kind: 'err' };
   if (v?.sanitize) return { text: 'runtime error: comportement indéfini !', kind: 'err' };
   if (v?.expect !== undefined) return { text: v.expect, kind: 'out' };
   return null;
@@ -61,7 +73,7 @@ function runIn(cv: CodeView | undefined, q: Question): void {
 }
 
 function codeTitle(code: string, extra = ''): string {
-  const where = /\bint\s+main\s*\(/.test(code) ? '' : ' <span class="dim">· dans main()</span>';
+  const where = theme().compile.script || /\bint\s+main\s*\(/.test(code) ? '' : ' <span class="dim">· dans main()</span>';
   return `${theme().compile.file}${where}${extra ? ` <span class="dim">· ${extra}</span>` : ''}`;
 }
 
@@ -90,7 +102,7 @@ class ChoiceUI implements QUI {
   hasCode: boolean;
   lines = 0;
   result: Promise<boolean>;
-  private cv?: CodeView;
+  readonly cv?: CodeView;
   private order: number[];
   private m: MenuHandle;
   private picked = -1;
@@ -111,7 +123,7 @@ class ChoiceUI implements QUI {
     const opts = this.order.map((ci, k) => {
       const c = q.choices[ci];
       const body = q.type === 'fill' && cv ? `<span class="mono">${cv.srcHtml(c)}</span>` : mono ? `<span class="mono">${escapeHtml(c)}</span>` : md(c);
-      return { label: `<span class="lt">${LETTERS[k]}</span>${body}` };
+      return { label: `<span class="lt">${LETTERS[k]}</span><span class="rep">${body}</span>` };
     });
     const holder = el('div', { class: 'qchoices' });
     win.append(holder);
@@ -120,6 +132,7 @@ class ChoiceUI implements QUI {
     this.m = menu(holder, opts, {
       shortcuts: 'letters',
       cls: short ? 'cols' : '',
+      grid: short,
       silentFirst: q.type !== 'fill',
       onMove: (k) => {
         if (q.type === 'fill') cv?.setBlank(q.choices[this.order[k]]);
@@ -129,7 +142,7 @@ class ChoiceUI implements QUI {
         else if (e.action === 'cancel' && !e.repeat) hosts.onFlee();
       },
     });
-    if (short) holder.querySelector('.menu')?.classList.add('cols');
+    if (short) holder.classList.add('ecu');
     this.result = this.m.result.then((k) => {
       this.picked = k;
       return this.order[k] === q.answer;
@@ -172,7 +185,7 @@ class BugUI implements QUI {
   hasCode = true;
   lines: number;
   result: Promise<boolean>;
-  private cv: CodeView;
+  readonly cv: CodeView;
   private cur = 0;
   private picked = -1;
   private dim = new Set<number>();
@@ -288,7 +301,7 @@ class OrderUI implements QUI {
   hasCode = true;
   lines: number;
   result: Promise<boolean>;
-  private cv: CodeView;
+  readonly cv: CodeView;
   private cur = 0;
   private grabbed = -1;
   private order: string[];
@@ -430,7 +443,7 @@ class InputUI implements QUI {
   hasCode: boolean;
   lines = 0;
   result: Promise<boolean>;
-  private cv?: CodeView;
+  readonly cv?: CodeView;
   private inp: HTMLInputElement;
   private pop: () => void;
   private resolve!: (v: boolean) => void;

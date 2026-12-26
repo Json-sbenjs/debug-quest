@@ -6,9 +6,9 @@ export const Z1: Zone = {
   id: 1,
   name: 'Lagon de Printf',
   short: 'printf',
-  tag: '-10 M',
+  tag: '−10 m',
   biome: 'lagoon',
-  intro: 'Premier palier : le **Lagon de Printf**, à −10 mètres. L’eau est claire, mais méfie-toi : les bugs d’ici jouent avec les **formats** et les **types**. Un `%d` de travers, et c’est la tasse !',
+  intro: 'Dix mètres, fond de sable, visibilité parfaite. **Lagon de Printf**. On voit tout, sauf ce qui cloche : un **type**, un **format**. Un `%d` mal placé, et c’est la Reine qui répond.',
   levels: [
     {
       id: '1-1',
@@ -542,10 +542,10 @@ export const Z1: Zone = {
       monsters: ['c_printf'],
       boss: {
         taunt: [
-          'Blub blub… Je suis la **MÉDUSE REINE PRINTF** !',
-          'Mes tentacules sont des `%` : `%d`, `%s`, `%x`… Un seul de travers, et ma piqûre corrompt ta sortie !',
+          'Approche. J’affiche tout ce qu’on me donne. **Tout.** Même ce que tu as oublié de me donner.',
+          'Un `%` par tentacule. Compte-les, compte tes arguments. S’il en manque un, je me sers dans la mémoire.',
         ],
-        defeat: ['Mes… spécificateurs… se dissolvent…', 'Tu sais… lire un format… Plonge plus profond… si tu l’oses…'],
+        defeat: ['Le compte est bon. `%s`, `%d`, rien qui dépasse… Que c’est vexant.', 'Descends. En bas, ils ne se contentent pas de mal afficher.'],
       },
       lesson: [
         {

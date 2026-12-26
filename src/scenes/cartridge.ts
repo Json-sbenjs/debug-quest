@@ -6,6 +6,7 @@ import { audio } from '../engine/audio';
 import { el, sleep } from '../engine/util';
 import { game } from '../game/state';
 import { PACKS } from '../content';
+import { artImg } from '../art/px';
 import { TitleBackdrop } from '../art/backdrops';
 import { md, say, toast } from '../ui/widgets';
 import { MapScene } from './worldmap';
@@ -21,14 +22,15 @@ export class CartridgeScene implements Scene {
   private busy = false;
 
   enter(params: unknown): void {
+    director.skin('titre');
     this.mode = ((params ?? {}) as { mode?: 'new' | 'continue' }).mode ?? 'new';
     const root = director.root;
-    root.append(el('div', { class: 'cart-title', text: 'CHOISIS TA CARTOUCHE' }));
+    root.append(el('div', { class: 'cart-title', text: 'Choisis ta cartouche' }));
     root.append(el('div', { class: 'cart-sub txt', text: 'Chaque cartouche est un langage, avec son monde, son histoire, ses bugs et ses boss.' }));
     const row = el('div', { class: 'cart-row' });
     PACKS.forEach((p, i) => {
       const c = el('div', { class: `cart ${p.available ? '' : 'locked'}`, style: `--c:${p.color}` });
-      c.innerHTML = `<div class="shell"></div><div class="grip"></div><div class="label"><div class="lang">${p.name}</div><div class="lname">${p.title}</div></div><div class="pins"></div>`;
+      c.append(p.available ? artImg(`commun/cart-${p.id}`, 260, 340) : artImg('commun/cart-vide', 130, 190), el('div', { class: 'cart-name', text: p.available ? p.title : `${p.name} · bientôt` }));
       c.addEventListener('pointerenter', () => this.move(i));
       c.addEventListener('click', () => {
         this.move(i);
@@ -39,7 +41,7 @@ export class CartridgeScene implements Scene {
     });
     root.append(row);
     this.info = el('div', { class: 'win cart-info' });
-    root.append(this.info, el('div', { class: 'console-slot' }));
+    root.append(this.info);
     this.render();
     audio.music(bgm('title'));
     this.pop = input.push((e) => {
@@ -71,7 +73,7 @@ export class CartridgeScene implements Scene {
     const prog = game.save.langs[p.id];
     const levels = p.zones.flatMap((z) => z.levels);
     const done = prog ? levels.filter((l) => prog.cleared[l.id]).length : 0;
-    this.info.innerHTML = `<h3>${p.name} — ${p.title}</h3><div class="txt">${md(p.subtitle)}</div>` +
+    this.info.innerHTML = `<h3>${p.name} · ${p.title}</h3><div class="txt">${md(p.subtitle)}</div>` +
       (p.available ? `<div class="txt dim" style="margin-top:8px">${p.zones.length} zones · ${levels.length} niveaux · progression ${done}/${levels.length}</div>` : '<div class="txt dim" style="margin-top:8px">Cette cartouche est encore en fabrication.</div>') +
       '<div class="txt dim" style="margin-top:10px"><span class="key">FLÈCHES</span> choisir · <span class="key">ENTRÉE</span> insérer · <span class="key">ÉCHAP</span> retour</div>';
   }
@@ -100,6 +102,7 @@ export class CartridgeScene implements Scene {
     game.persist();
     if (fresh || this.mode === 'new') {
       director.root.innerHTML = '';
+      director.skin(p.id);
       audio.music(bgm('intro'));
       await sleep(300);
       await say(p.intro.map((t) => ({ text: t.replace('{name}', game.save.name), portrait: 'mentor' })));

@@ -7,7 +7,7 @@ export const Z8: Zone = {
   name: 'Volcan du C++ Moderne',
   short: 'Moderne',
   biome: 'volcano',
-  intro: 'Le **Volcan du C++ Moderne**, dernière étape avant le repaire du Comportement Indéfini ! Ici règnent RAII, pointeurs intelligents et sémantique de mouvement. Ça chauffe, coin !',
+  intro: 'Le **Volcan du C++ Moderne**. Marche sur les pierres froides. Ici, chaque objet range en partant, et ce qu’on déplace ne revient pas. Au bout, il y a quelqu’un que je n’arrive pas à dessiner.',
   levels: [
     {
       id: '8-1',
@@ -590,11 +590,15 @@ export const Z8: Zone = {
       monsters: ['ub'],
       boss: {
         taunt: [
-          'HÉHÉHÉ… Tu es arrivé jusqu’à moi… Je suis le **COMPORTEMENT INDÉFINI** !',
-          'Je peux faire planter ton programme, le faire marcher par hasard… ou faire sortir des démons de ton nez.',
-          'La norme me laisse TOUT faire. Ose me défier !',
+          'Bonjour. Ou pas. Ça dépend de l’optimisation.',
+          'Je suis le **COMPORTEMENT INDÉFINI**. Hier, ton programme marchait. C’était moi aussi.',
+          'La norme n’exige rien de moi. Pas même de rester dans mon nez.',
         ],
-        defeat: ['Non… tes sanitizers… tes warnings… ta rigueur…', 'Le C++… compile… sans… avertissement…', 'Impossible… j’étais pourtant… indéfini…'],
+        defeat: [
+          'Tes sanitizers… tes warnings… tu les as lus ?',
+          'Attends… si tu me définis… je n’ai plus qu’une seule forme…',
+          'Et je n’aime pas… celle-là…',
+        ],
       },
       lesson: [
         { text: 'Voici le maître de tous les bugs : le **COMPORTEMENT INDÉFINI**. Quand ton code viole les règles du langage, la norme ne promet plus **rien** : ça peut marcher, planter, ou faire n’importe quoi.' },

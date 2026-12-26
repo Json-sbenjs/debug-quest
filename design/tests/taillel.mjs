@@ -1,0 +1,3 @@
+import {open,page,sleep} from './lib.mjs';
+const b=await open(); await Promise.all(process.argv.slice(3).map(Number).map(async z=>{const p=await page(b);await p.evaluate((l)=>{dq.game.lang=l;dq.game.save.name='Benj';dq.unlockAll()},process.argv[2]);await p.evaluate(id=>dq.battle(id),z+'-B');await p.waitForSelector('.battle');await sleep(2500);
+const r=await p.evaluate(()=>{const s=dq.director.current,e=s.monEl.firstElementChild,g=a=>{const r=a.getBoundingClientRect();return [r.width,r.height].map(Math.round)};return {mode:s.root.dataset.mode,aire:[s.monArea.clientWidth,s.monArea.clientHeight],dessin:[e.offsetWidth,e.offsetHeight],vu:g(e),ech:s.monArea.style.getPropertyValue('--mon-scale')}});console.log(z,JSON.stringify(r))}));await b.close();

@@ -1,23 +1,22 @@
 # DEBUG QUEST — La quête du code
 
-Un RPG rétro façon 16-bit pour **apprendre les langages de programmation**.
-Chaque langage est une **cartouche**, avec son propre monde, son histoire, ses personnages, ses bugs et sa musique. Deux cartouches sont complètes :
+Un RPG pour **apprendre les langages de programmation**.
+Chaque langage est une **cartouche**, avec son propre monde, son histoire, ses personnages, ses bugs et sa musique. Les cinq cartouches sont complètes :
 
-| | **C++ — Le Royaume du C++** | **C — Les Abysses du Malloc** |
-|---|---|---|
-| Univers | Aventure terrestre : prairie, forêt, grottes, citadelle, marais, port, neige, volcan | Plongée sous-marine du lagon (−10 m) jusqu’à la Fosse du Noyau (−11 000 m) |
-| Héros | Aventurier | Scaphandrier |
-| Mentor | Professeur Coin, canard en plastique | Capitaine Octet, poulpe 8 bits |
-| Boutique | RAMette, barrette de 8 Go | Bernard, bernard-l’ermite |
-| Programme | bases, fonctions, pointeurs, classes, héritage, STL, templates, C++ moderne | printf et types, fonctions, pointeurs, tableaux et chaînes, malloc/free, structures et unions, bits, préprocesseur et comportements indéfinis |
-| Bugs | 40 monstres terrestres | 40 créatures des abysses (méduses, poissons, crabes, baudroies…) |
-| Vérification | 290 questions compilées avec g++ | 290 questions compilées avec gcc + contrôle d’UB |
-| Style du code | — | **norme Epitech** (Coding Style C) |
+| | **C++ — Le Royaume du C++** | **C — Les Abysses du Malloc** | **Rust — La Forge du Borrow Checker** | **Python — La Jungle de l’Indentation** | **JavaScript — Les Chroniques de l’Async** |
+|---|---|---|---|---|---|
+| Univers | Aventure terrestre : prairie, forêt, grottes, citadelle, marais, port, neige, volcan | Plongée sous-marine du lagon (−10 m) jusqu’à la Fosse du Noyau (−11 000 m) | Une nuit dans une forge, de la Cour du Forgeron au Cœur du Réacteur | Expédition dans la jungle, de la Clairière des Variables au Sanctuaire du Zen | Un voyage en plein ciel, d’île volante en île volante, des Îlots des Variables à la Grande Horloge |
+| Héros | Héraut d’armes | Scaphandrier | Forgeron | Explorateur | Aviateur |
+| Mentor | Professeur Coin, canard en plastique | Capitaine Octet, poulpe 8 bits | Maître Pince, crabe forgeron | Monty, python | Tic-Tac, chouette mécanique |
+| Boutique | RAMette, barrette de 8 Go | Bernard, bernard-l’ermite | Escarbille | Coco, perroquet | Pépin, pigeon voyageur |
+| Programme | bases, fonctions, pointeurs, classes, héritage, STL, templates, C++ moderne | printf et types, fonctions, pointeurs, tableaux et chaînes, malloc/free, structures et unions, bits, préprocesseur et comportements indéfinis | bases, possession, emprunts, structures et `Option`, erreurs et `Result`, traits et itérateurs, durées de vie, concurrence et `unsafe` | variables, conditions et boucles, listes et tuples, dictionnaires et ensembles, fonctions, exceptions et modules, objets, générateurs et décorateurs | variables et types, conditions et boucles, fonctions et fermetures, tableaux, objets, `this` et classes, callbacks et promesses, `async`/`await` et générateurs |
+| Vérification | 290 questions compilées avec g++ | 290 questions compilées avec gcc + contrôle d’UB | 290 questions compilées avec rustc (édition 2024) | 290 questions exécutées avec python3 | 290 questions exécutées avec node |
+| Style du code | — | **norme Epitech** (Coding Style C) | — | — | — |
 
 Pour chaque cartouche :
 
 - **8 zones**, **40 niveaux** dont 8 boss, avec une **leçon** du mentor avant chaque niveau
-- **290 questions**, chacune **compilée et exécutée par un vrai compilateur** pour garantir la bonne réponse
+- **290 questions**, chacune **vérifiée par un vrai compilateur** (ou par l’interpréteur, pour Python et JavaScript) pour garantir la bonne réponse
 - 6 types de défis : QCM, « qu’affiche ce programme ? », chasse au bug (clic sur la ligne),
   code à trous, lignes à remettre dans l’ordre, sortie exacte à taper
 - Carte du monde, Bugdex, boutique, objets, combos, coups critiques, étoiles, niveaux d’expérience,
@@ -25,8 +24,12 @@ Pour chaque cartouche :
 - Une musique par monde, des musiques de combat, de boss et de boss final, et des bruitages pour tout :
   attaques, coups critiques, dégâts, apparition des bugs, mort du héros, menus…
 
-Le pixel art est entièrement généré en code. Pour le son, deux bandes-son au choix dans les options :
-des **musiques et bruitages libres de droits** (licence CC0, de Juhani Junkala), ou le **synthé chiptune maison** généré par TypeScript.
+Les dessins sont en **pixel art animé**, avec une direction artistique par cartouche : aplats francs en plein soleil pour le C++ (dans l’esprit de *Hyper Light Drifter*), créatures lumineuses dans le noir pour le C (dans l’esprit d’*ANIMAL WELL*), métal en fusion la nuit pour le Rust (dans l’esprit de *Noita*), jungle en plein jour pour le Python (dans l’esprit d’*Arco*, avec des boss à la *Primal Planet*), îles volantes et machines à ressorts pour le JavaScript (dans l’esprit de *Doloc Town*, avec des boss à la *Clockwork Ambrosia* et une carte à la *Cloudwright*). Les règles sont dans `design/CHARTE-CPP.md`, `CHARTE-C.md`, `CHARTE-RUST.md`, `CHARTE-PYTHON.md` et `CHARTE-JS.md`.
+
+**Partie de test** (menu titre) : tout est terminé à 3 étoiles, 999 PV, objets au maximum, et les touches 1 à 8 changent de zone sur la carte. Elle est neuve à chaque lancement et ne touche pas à la vraie sauvegarde.
+
+Pour le son, deux bandes-son au choix dans les options :
+des **musiques et bruitages libres de droits** (licence CC0, de Juhani Junkala et, pour la forge du Rust et le ciel du JavaScript, d’autres musiciens cités dans `CREDITS-AUDIO.md`), ou le **synthé chiptune maison** généré par TypeScript.
 
 ---
 
@@ -53,7 +56,8 @@ npm run build          # version de production dans dist/
 npm run build:single   # un seul fichier HTML dans dist-single/index.html
 npm run preview        # sert la version de production
 npm run typecheck      # vérification TypeScript
-npm run verify         # vérifie les 580 questions avec g++ et gcc (voir plus bas)
+npm run verify         # vérifie les 1 450 questions avec g++, gcc, rustc, python3 et node (voir plus bas)
+npm run verify -- rs   # seulement la cartouche Rust
 ```
 
 > La sauvegarde est stockée dans le navigateur (localStorage). Elle dépend de l’adresse :
@@ -82,12 +86,12 @@ La souris marche partout (clic sur les choix, sur les lignes de code, sur les bo
 - Après chaque question, le mentor explique la réponse et le terminal affiche ce que le programme produit réellement.
 - Objets (payés en **octets** à la boutique), avec leur nom dans chaque cartouche :
 
-| Effet | C++ | C |
-|---|---|---|
-| +20 PV | Café serré | Bulle d’oxygène |
-| Élimine des mauvaises réponses (ou les lignes innocentes) | Canard en plastique | Canard en plastique |
-| Annule la prochaine attaque ennemie | Bloc try/catch | Coque blindée |
-| Un indice sur la question | Page de doc | Page de man |
+| Effet | C++ | C | Rust | Python | JavaScript |
+|---|---|---|---|---|---|
+| +20 PV | Café serré | Bulle d’oxygène | Seau d’eau froide | Noix de coco | Barbe à papa |
+| Élimine des mauvaises réponses (ou les lignes innocentes) | Canard en plastique | Canard en plastique | Canard en fonte | Canard en plastique | Canard en plastique |
+| Annule la prochaine attaque ennemie | Bloc try/catch | Coque blindée | Tablier de cuir | Bloc try/except | Parachute try/catch |
+| Un indice sur la question | Page de doc | Page de man | Page du Livre | Appel à `help()` | `console.log()` |
 
 ---
 
@@ -111,13 +115,13 @@ Ce qu’on entend avec les musiques libres :
 - la boutique, la victoire, la fin de la cartouche ;
 - bruitages : attaque (bonne réponse), coup critique, dégâts subis, mort du héros, GAME OVER, apparition d’un bug, arrivée d’un boss, bug vaincu, soin, protection, pièces, achats, niveau supérieur, menus.
 
-Les fichiers sont dans `src/audio/music/` (MP3) et `src/audio/sfx/` (WAV). Pour changer une musique, remplace le fichier en gardant son nom, ou modifie le choix par zone dans l’habillage de la cartouche (`theme.bgm` dans `src/content/cpp/index.ts` et `src/content/c/index.ts`). Si un fichier manque ou ne se lit pas, le jeu retombe tout seul sur le synthé. La liste complète des sons, avec leur origine et leur licence, est dans **`CREDITS-AUDIO.md`**.
+Les fichiers sont dans `src/audio/music/` (MP3) et `src/audio/sfx/` (WAV). Pour changer une musique, remplace le fichier en gardant son nom, ou modifie le choix par zone dans l’habillage de la cartouche (`theme.bgm` dans `src/content/<cartouche>/index.ts`). Si un fichier manque ou ne se lit pas, le jeu retombe tout seul sur le synthé. La liste complète des sons, avec leur origine et leur licence, est dans **`CREDITS-AUDIO.md`**.
 
 ---
 
 ## Garantie : chaque réponse est vérifiée par un vrai compilateur
 
-`npm run verify` (il faut `g++` et `gcc` : Linux, macOS ou WSL) compile et exécute **toutes** les questions :
+`npm run verify` (il faut `g++`, `gcc`, `rustc`, `python3` et `node` : Linux, macOS ou WSL) compile et exécute **toutes** les questions :
 
 - « Qu’affiche ce programme ? » / « Sortie exacte » : la sortie réelle doit être la bonne réponse, et aucune mauvaise réponse ne doit lui être identique.
 - Code à trous : la bonne réponse doit compiler et afficher la sortie attendue ; chaque mauvais choix doit soit ne pas compiler, soit afficher autre chose, soit être un comportement indéfini détecté par les sanitizers.
@@ -129,15 +133,21 @@ Pour la cartouche C, le contrôle est plus strict :
 - compilation en `-std=c17` avec les erreurs de **gcc 14** (déclaration implicite de fonction, conversion entier ↔ pointeur, types de pointeurs incompatibles…), même avec un gcc plus ancien ;
 - chaque programme « correct » est recompilé avec `-fsanitize=address,undefined` et `-Werror=format` : il ne doit contenir **aucun** comportement indéfini, ni aucun format `printf` faux, et doit garder la même sortie.
 
+Pour le **Rust** (`src/content/rs/`) : `rustc --edition 2024`. Une chasse au bug annoncée « refusée » doit vraiment être refusée par le compilateur, et une chasse « panique » doit s’arrêter avec le code 101.
+
+Pour le **Python** (`src/content/py/`) : `python3`. Chaque programme est exécuté deux fois, avec deux graines de hachage, pour qu’aucune réponse ne dépende de l’ordre d’un `set`.
+
+Pour le **JavaScript** (`src/content/js/`) : `node`. Chaque programme est vraiment exécuté et sa sortie comparée à la réponse.
+
 ```bash
-npm run verify               # les deux cartouches
+npm run verify               # les cinq cartouches
 npm run verify -- c          # seulement la cartouche C
 npm run verify -- cpp 3-2    # cartouche C++, questions du niveau 3-2
 CC=clang NOSAN=1 npm run verify -- c      # recoupe les sorties avec clang (sans sanitizers)
 STRICT=1 npm run verify -- cpp            # applique aussi le contrôle d’UB au C++
 ```
 
-Les sorties ont été recoupées avec clang et clang++, et les deux cartouches passent le contrôle d’UB. Quelques questions dépendent volontairement de la plateforme (taille d’un pointeur ou d’un `long`, ordre des octets little-endian, padding de gcc sur x86-64) : l’énoncé le précise toujours.
+Les sorties ont été recoupées avec clang et clang++, et les cartouches C et C++ passent le contrôle d’UB. Quelques questions dépendent volontairement de la plateforme (taille d’un pointeur ou d’un `long`, ordre des octets little-endian, padding de gcc sur x86-64) : l’énoncé le précise toujours.
 
 Les exemples des leçons qui montrent leur sortie dans le petit terminal sont vérifiés de la même façon.
 
@@ -157,16 +167,16 @@ Exceptions voulues :
 
 Le moteur ne dépend d’aucun langage. Une cartouche est un objet `LanguagePack` (voir `src/content/types.ts`) :
 
-1. Crée `src/content/python/` avec tes zones (copie la structure de `src/content/c/z1.ts`).
-2. Chaque zone a un biome, une étiquette facultative (`tag`, ex. « -300 M »), 4 niveaux et 1 boss. Chaque niveau a une leçon (pages de texte et de code), un objectif (`goal`), des monstres et des questions.
+1. Crée `src/content/go/` (par exemple) avec tes zones (copie la structure de `src/content/c/z1.ts`).
+2. Chaque zone a un biome, une étiquette facultative (`tag`, ex. « −300 m »), 4 niveaux et 1 boss. Chaque niveau a une leçon (pages de texte et de code), un objectif (`goal`), des monstres et des questions.
 3. Fournis une coloration syntaxique (`HighlightDef`), comme `C_HIGHLIGHT` dans `src/engine/highlight.ts`.
 4. Donne-lui un **habillage** (`theme`) pour qu’elle ait sa propre histoire : mentor et marchand (`portrait` : `duck`, `ram`, `octo`, `crab`), style du héros, musiques (`bgm` : une piste par zone pour la carte et les combats, boss, boss final, boutique ; `music` : pistes du synthé), noms et icônes des objets, couleurs du liquide de la carte, style des châteaux et de la boutique, commande de compilation affichée dans le terminal, crédits et astuces de game over.
-5. Ajoute tes monstres dans `src/art/monsters.ts` avec `pack: 'python'` : le Bugdex n’affiche que ceux de la cartouche en cours. 17 archétypes procéduraux sont disponibles (slime, fantôme, chauve-souris, insecte, ver, golem, crâne, œil, méduse, poisson, crabe, poisson-globe, baudroie, calmar, coquillage, raie, cristal).
-6. Ajoute ta cartouche dans `src/content/index.ts` à la place de la cartouche « bientôt ».
+5. Ajoute tes monstres dans `src/art/monsters.ts` avec `pack: 'go'`, et leur dessin dans `src/art/px/go/<id>.png` (voir les chartes ; sans planche, un pixel art procédural prend le relais) : le Bugdex n’affiche que ceux de la cartouche en cours. 17 archétypes procéduraux sont disponibles (slime, fantôme, chauve-souris, insecte, ver, golem, crâne, œil, méduse, poisson, crabe, poisson-globe, baudroie, calmar, coquillage, raie, cristal).
+6. Ajoute ta cartouche dans `src/content/index.ts`.
 
-Le script `scripts/verify.ts` contient une chaîne de compilation par cartouche (`CHAINS`) : pour un autre langage, ajoute la tienne (par exemple appeler `python3`).
+Le script `scripts/verify.ts` contient une chaîne de compilation par cartouche (`CHAINS`) : pour un autre langage, ajoute la tienne (par exemple appeler `go run`).
 
-La carte du monde est prévue pour 8 zones de 5 niveaux (`src/game/mapgen.ts`, tableau `LAYOUT`). Chaque biome a son sol, ses décors (`src/art/tiles.ts`) et son décor de combat (`src/art/backdrops.ts`).
+La carte du monde est prévue pour 8 zones de 5 niveaux (`src/game/mapgen.ts`, tableau `LAYOUT`). Chaque biome a son sol, ses décors (`src/art/tiles.ts`, dessinés par `src/game/pixelmap.ts`) et son décor de combat (`src/art/backdrops.ts`).
 
 ---
 
@@ -177,15 +187,15 @@ src/
   main.ts                 point d'entrée (+ outils de debug dans la console : window.dq)
   engine/                 boucle, scènes, entrées clavier/manette, moteur audio (fichiers + synthé), coloration
   audio/                  musiques (music/*.mp3) et bruitages (sfx/*.wav) libres de droits, voir CREDITS-AUDIO.md
-  art/                    pixel art en code : héros, mentors, monstres procéduraux, tuiles, décors
+  art/                    dessins : px/ (planches animées), px.ts (chargement et tracé), anciens monstres et décors
   game/                   état et sauvegarde, génération de la carte, habillage de la cartouche (theme.ts)
   ui/                     fenêtres, dialogues machine à écrire, menus, vue de code
   scenes/                 titre, nom, cartouches, carte, combat, questions, leçons, boutique, pause, fin
-  content/                cartouches : types, aides d'écriture, C++ (cpp/z1.ts … z8.ts), C (c/z1.ts … z8.ts)
-  styles/                 CSS rétro (fenêtres 9-slice, CRT, combat, carte)
-  fonts/                  majuscules accentuées pleine hauteur pour Press Start 2P (À, É, Ê…)
-scripts/verify.ts         vérification des questions avec g++ et gcc
-scripts/make-accent-font.py  régénère src/fonts/ps2p-accents.woff (Python + fontTools)
+  content/                cartouches : types, aides d'écriture, cpp/, c/, rs/ et py/ (z1.ts … z8.ts dans chacun)
+  styles/                 mise en page, et skins.css : l’habillage de chaque cartouche
+design/                   chartes graphiques, pixel/ (scripts Python qui dessinent les planches), tests/ (contrôles dans Chrome) ; recherches et essais restent hors du dépôt
+                          (archives : src-pixel-avant-refonte = jeu d’origine, src-vectoriel-zone1 et atelier/ = essai vectoriel abandonné)
+scripts/verify.ts         vérification des questions avec g++, gcc, rustc, python3 et node
 dev/gallery.html          galerie de tous les sprites (npm start puis /dev/gallery.html)
 ```
 
@@ -201,7 +211,8 @@ dq.map()                         // retour à la carte
 
 ## Crédits
 
-- Code, pixel art, synthé chiptune et contenu : Claude (Anthropic)
-- Musiques et bruitages : **Juhani Junkala** (https://juhanijunkala.com/), licence CC0 — détail fichier par fichier dans `CREDITS-AUDIO.md`
-- Polices : *Press Start 2P* (CodeMan38) et *VT323* (Peter Hull), sous licence SIL Open Font License
+- Code, dessins, synthé chiptune et contenu : Claude (Anthropic)
+- Musiques et bruitages : **Juhani Junkala** (https://juhanijunkala.com/), licence CC0
+- Musiques de la forge (Rust) : **MintoDog**, **tamesu**, **Spring Spring**, **iamoneabe**, **HydroGene** et **Ruskerdax**, licence CC0 — détail fichier par fichier dans `CREDITS-AUDIO.md`
+- Polices : *Departure Mono* (Helena Zhang) et *IBM Plex Mono* (IBM), sous licence SIL Open Font License
 - Construit avec TypeScript et Vite

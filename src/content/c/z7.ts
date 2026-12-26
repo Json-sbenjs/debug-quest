@@ -6,9 +6,9 @@ export const Z7: Zone = {
   id: 7,
   name: 'Cheminées des Bits',
   short: 'Les bits',
-  tag: '-6 000 M',
+  tag: '−6 000 m',
   biome: 'vents',
-  intro: 'Il fait chaud près des **Cheminées des Bits**, à −6 000 mètres. Ici, on manipule les bits un par un : masques, décalages, signés et non signés. Un seul bit de travers, et tout explose !',
+  intro: 'Moins six mille. L’eau est brûlante, le fond est noir. **Cheminées des Bits**. On y travaille un bit à la fois : masque, décalage, signe. Note chaque bit avant de le toucher.',
   levels: [
     {
       id: '7-1',
@@ -499,10 +499,10 @@ export const Z7: Zone = {
       monsters: ['c_bitflip'],
       boss: {
         taunt: [
-          'KRRZZT ! Je suis la **CHIMÈRE BIT-FLIP** !',
-          'J’inverse un bit par-ci, je décale un signe par-là… Un seul bit de travers, et toute ta mémoire change de sens !',
+          'Zéro, un, un, zéro… Tu vois l’octet sur mon ventre ? J’en retourne **un**. Devine lequel.',
+          'Tu ne sauras pas quelle tête te mord. Moi non plus. Ça dépend du bit.',
         ],
-        defeat: ['Mes bits… se remettent… à l’endroit…', 'Masquée… décalée… vaincue… KRRZT…'],
+        defeat: ['Un `^`, au même endroit… et tout revient comme avant.', 'Mes trois têtes sont d’accord. C’est la première fois.'],
       },
       lesson: [
         {

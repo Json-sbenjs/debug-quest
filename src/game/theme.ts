@@ -61,5 +61,5 @@ export function itemDesc(id: ItemId): string {
 
 /** « ZONE 3 » ou l'étiquette propre à la cartouche (« −300 M »…). */
 export function zoneLabel(z: number): string {
-  return currentPack().zones[z]?.tag ?? `ZONE ${z + 1}`;
+  return currentPack().zones[z]?.tag ?? `Zone ${z + 1}`;
 }

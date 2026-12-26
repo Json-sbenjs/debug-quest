@@ -7,7 +7,7 @@ export const Z7: Zone = {
   name: 'Tour des Templates',
   short: 'Templates',
   biome: 'snow',
-  intro: 'La **Tour des Templates**, perchée dans les neiges éternelles. Ici, on écrit le code une fois… et le compilateur le génère pour chaque type. Ses messages d’erreur sont légendaires.',
+  intro: 'La **Tour des Templates**. Un seul plan, `<T>`, et le compilateur bâtit un étage par type. Si le mur te crie dessus en trois cents lignes, lis la première, coin.',
   levels: [
     {
       id: '7-1',
@@ -613,8 +613,14 @@ export const Z7: Zone = {
       goal: 6,
       monsters: ['hydra'],
       boss: {
-        taunt: ['SSSSS… Je suis l’**HYDRE DES TEMPLATES** !', 'Chaque erreur que tu commets fait pousser 300 lignes de messages… Tu ne trouveras jamais la vraie cause !'],
-        defeat: ['Tu as lu… la PREMIÈRE erreur… ?!', 'Mes têtes… instanciées une à une… vaincues…'],
+        taunt: [
+          'Coupe donc. Celle-là s’appelait `<T>`.',
+          'Je suis l’**HYDRE DES TEMPLATES**. `int`, `char`, `vector`, `string`… Donne-moi un type de plus, et je crie trois cents lignes de plus.',
+        ],
+        defeat: [
+          'Tu as lu… la première erreur ? Personne… ne lit la première…',
+          'Un `concept`… au ras du cou… Plus rien… ne repousse…',
+        ],
       },
       lesson: [
         { text: 'L’Hydre des Templates crache des messages d’erreur de 300 lignes. Le secret : lire la **première** erreur, chercher « required from here » et repérer la ligne de **ton** code.' },

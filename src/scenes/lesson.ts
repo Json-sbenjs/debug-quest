@@ -5,6 +5,7 @@ import { CodeView } from '../ui/codeview';
 import { overlay, say } from '../ui/widgets';
 import { el } from '../engine/util';
 import { audio } from '../engine/audio';
+import { traceback } from './questions';
 
 export async function showLesson(title: string, pages: LessonPage[]): Promise<void> {
   const ov = overlay();
@@ -24,8 +25,11 @@ export async function showLesson(title: string, pages: LessonPage[]): Promise<vo
       cv.el.style.position = 'absolute';
       codeWin = cv.el;
       ov.append(codeWin);
+      if (p.out !== undefined || p.err) cv.run(p.out ?? '', 'out', p.err ? traceback(p.err) : '');
+      // hauteur juste nécessaire pour lire le code à la taille nette
+      const h = cv.natural(15);
+      if (h !== null && h <= 384) cv.el.style.height = `${h}px`;
       requestAnimationFrame(() => cv.fit());
-      if (p.out !== undefined) cv.run(p.out);
     }
     await say([{ text: p.text, portrait: 'mentor' }]);
   }

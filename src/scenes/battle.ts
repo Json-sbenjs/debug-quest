@@ -4,13 +4,14 @@ import { director, type Scene } from '../engine/director';
 import { audio } from '../engine/audio';
 import { el, frSpaces, pick, shuffle, sleep } from '../engine/util';
 import { Backdrop } from '../art/backdrops';
-import { MONSTER_BY_ID, monsterImage, type MonsterDef } from '../art/monsters';
+import { MONSTER_BY_ID, monsterImage, redrawn, type MonsterDef } from '../art/monsters';
 import { itemURL } from '../art/sprites';
+import { artImg, hasArt } from '../art/px';
 import { bgm, itemArt, itemDesc, itemName, theme } from '../game/theme';
 import { game, ITEM_ORDER, type ItemId } from '../game/state';
 import type { MapNode } from '../game/mapgen';
 import { createQUI, questionHasCode, type QUI } from './questions';
-import { ask, md, menu, overlay, popText, portraitCanvas, say, toast, waitConfirm } from '../ui/widgets';
+import { ask, md, menu, overlay, popText, portrait, say, toast, waitConfirm } from '../ui/widgets';
 import { MapScene } from './worldmap';
 import { EndingScene } from './ending';
 
@@ -44,6 +45,7 @@ export class BattleScene implements Scene {
   private zone!: Zone;
   private z = 1;
   private bd!: Backdrop;
+  private root!: HTMLElement;
   private hero!: HTMLElement;
   private mid!: HTMLElement;
   private foe!: HTMLElement;
@@ -72,7 +74,8 @@ export class BattleScene implements Scene {
     this.level = this.p.node.level!;
     this.zone = this.p.pack.zones[this.p.node.zone];
     this.z = this.p.node.zone + 1;
-    this.bd = new Backdrop(this.zone.biome);
+    this.bd = new Backdrop(this.zone.biome, !!this.level.boss);
+    director.skin(this.p.pack.id, this.p.pack.id === 'c' && this.p.node.zone >= 2);
     this.build();
     audio.music(bgm(this.level.boss ? (this.p.node.final ? 'final' : 'boss') : 'battle', this.p.node.zone));
     void this.run().catch((e) => console.error(e));
@@ -92,12 +95,33 @@ export class BattleScene implements Scene {
     const b = el('div', { class: 'battle' });
     this.hero = el('div', { class: 'win hud hero' });
     this.hero.innerHTML = '<div class="row"><span class="nm"></span><span class="status"></span><span class="lv"></span></div><div class="row"><div class="bar"><i></i></div><span class="num"></span></div>';
+    if (hasArt(`${this.p.pack.id}/portrait`)) this.hero.prepend(artImg(`${this.p.pack.id}/portrait`, 54, 54));
     this.mid = el('div', { class: 'win hud mid' }, [el('div', { class: 'lvl-name' }), el('div', { class: 'wave' })]);
     this.foe = el('div', { class: 'win hud foe' });
     this.foe.innerHTML = '<div class="row"><span class="nm"></span></div><div class="pips"></div>';
     this.monArea = el('div', { class: 'mon-area nocode' });
     this.codeHost = el('div', { class: 'code-host' });
     this.qHost = el('div', { class: 'q-host nocode' });
+    this.root = b;
+    // le héros, tout petit, face au bug, toujours sur un vrai sol
+    const c = this.p.pack.id;
+    const z = this.z;
+    const boss = this.level.boss;
+    // en Rust, le sol de la forge porte tout le monde : pas de rocher
+    const rocher = c === 'c' ? !!boss || z === 8 : c === 'cpp' && !boss && (z === 5 || z === 8);
+    // le Léviathan garde sa rangée de cases au-dessus du rocher
+    if (boss && c === 'c' && z === 4) this.monArea.classList.add('haut');
+    // la largeur commande : les brins d'herbe qui dépassent ne doivent pas rétrécir la corniche
+    const corniche = artImg(`${c}/m-cor${z}`, 516, 60);
+    corniche.classList.add('corniche');
+    const duo = el('div', { class: `figurants ${boss ? 'boss' : ''} ${rocher ? 'pose' : ''}` });
+    if (rocher) {
+      const sol = artImg(`${c}/m-sol${z}`, 184, 44);
+      sol.classList.add('sol');
+      duo.append(sol);
+    }
+    duo.append(artImg(`${c}/dos`, 40, 40), artImg(`${c}/canardo`, 30, 26));
+    this.monArea.append(corniche, duo);
     b.append(this.hero, this.mid, this.foe, this.monArea, this.codeHost, this.qHost);
     director.root.append(b);
     this.updateHud();
@@ -110,57 +134,94 @@ export class BattleScene implements Scene {
     const pct = Math.max(0, s.hp) / s.maxHp;
     const bar = this.hero.querySelector('.bar') as HTMLElement;
     bar.className = `bar ${pct < 0.25 ? 'low' : pct < 0.5 ? 'mid' : ''}`;
-    (bar.firstElementChild as HTMLElement).style.width = `calc(${pct * 100}% - 4px)`;
+    (bar.firstElementChild as HTMLElement).style.width = `calc(${pct * 100}%)`;
     this.hero.querySelector('.num')!.textContent = `PV ${Math.max(0, s.hp)}/${s.maxHp}`;
     const st = this.hero.querySelector('.status')!;
     st.innerHTML = '';
     if (this.shield) st.append(el('span', { class: 'badge shield', text: theme().items?.trycatch?.badge ?? 'TRY/CATCH' }));
     if (this.combo >= 2) st.append(el('span', { class: 'badge combo', text: `COMBO x${this.combo}` }));
-    this.mid.querySelector('.lvl-name')!.textContent = `${this.level.boss ? 'BOSS' : this.level.id} · ${this.level.name.toUpperCase()}`;
+    this.mid.querySelector('.lvl-name')!.textContent = `${this.level.boss ? 'BOSS' : this.level.id} · ${this.level.name}`;
     this.mid.querySelector('.wave')!.textContent = this.level.boss
-      ? `Combat final de zone — réponses ${this.rights}/${this.level.goal}`
-      : `Bug ${Math.min(this.monIndex + 1, this.monCount)}/${this.monCount} — réponses ${this.rights}/${this.level.goal}`;
+      ? `Réponses ${this.rights}/${this.level.goal}`
+      : `Bug ${Math.min(this.monIndex + 1, this.monCount)}/${this.monCount} · réponses ${this.rights}/${this.level.goal}`;
   }
 
   private setFoe(def: MonsterDef, hp: number, max: number): void {
-    this.foe.querySelector('.nm')!.textContent = def.name.toUpperCase();
+    this.foe.querySelector('.nm')!.textContent = def.name;
     const pips = this.foe.querySelector('.pips')!;
     pips.innerHTML = '';
     for (let i = 0; i < max; i++) pips.append(el('span', { class: `pip ${i < hp ? '' : 'off'}` }));
+    // nom long : on réduit le corps plutôt que de le couper
+    const nm = this.foe.querySelector('.nm') as HTMLElement;
+    nm.style.fontSize = '';
+    for (let fs = parseFloat(getComputedStyle(nm).fontSize); fs > 13 && nm.scrollWidth > nm.clientWidth; fs--) nm.style.fontSize = `${fs}px`;
   }
 
   private setLayout(code: boolean): void {
-    this.monArea.className = `mon-area ${code ? 'code' : 'nocode'}`;
-    this.qHost.className = `q-host ${code ? 'code' : 'nocode'}`;
+    this.qHost.innerHTML = '';
+    if (!code) this.codeHost.innerHTML = '';
     this.codeHost.style.display = code ? '' : 'none';
-    this.qHost.style.top = '';
-    this.monArea.style.height = '';
-    this.monArea.style.removeProperty('--mon-scale');
+    this.mode(code, 'duo', '');
   }
 
-  /** Si l'énoncé et les réponses ne tiennent pas, on resserre puis on agrandit la fenêtre
-   *  vers le haut (le monstre rapetisse pour rester visible). Rien ne doit défiler. */
-  private fitQ(): void {
-    const host = this.qHost;
-    const over = (): boolean => {
-      const w = host.querySelector('.win') as HTMLElement | null;
-      const c = host.querySelector('.qchoices') as HTMLElement | null;
-      return !!w && (w.scrollHeight > w.clientHeight + 1 || (!!c && c.scrollHeight > c.clientHeight + 1));
-    };
-    if (!over()) return;
-    host.classList.add('dense');
-    let top = host.offsetTop;
-    const start = top;
-    while (over() && top > 100) {
-      top = Math.max(100, top - 16);
-      host.style.top = `${top}px`;
+  /**
+   * 'duo' : le bug à gauche en grand, code et réponses dans la colonne de droite.
+   * 'wide' : programmes longs, le code prend la gauche et le bug se serre au-dessus de la question.
+   * Renvoie false si le code ne tient pas dans ce mode.
+   */
+  private mode(code: boolean, m: 'duo' | 'wide', cls: string, top = 336, corps = 22): boolean {
+    this.root.dataset.mode = m;
+    this.qHost.className = `q-host ${code ? 'code' : 'nocode'} ${cls}`;
+    this.codeHost.style.height = this.qHost.style.top = this.monArea.style.height = '';
+    let ok = true;
+    if (code && m === 'duo') {
+      // fenêtre provisoirement haute : on mesure l'habillage sans que le code soit écrasé
+      this.codeHost.style.height = '640px';
+      const h = this.qui?.cv?.natural(15, corps) ?? null;
+      if (h === null || h > 420) ok = false;
+      else {
+        this.codeHost.style.height = `${h}px`;
+        this.qHost.style.top = `${this.codeHost.offsetTop + h + 8}px`;
+      }
+    } else if (m === 'wide') {
+      if (code) {
+        // la fenêtre s'arrête sous la dernière ligne au lieu de laisser un grand vide
+        this.codeHost.style.height = '608px';
+        const h = this.qui?.cv?.natural(0) ?? 608;
+        this.codeHost.style.height = `${Math.min(608, h)}px`;
+      }
+      this.qHost.style.top = `${top}px`;
+      this.monArea.style.height = `${top - 100}px`;
     }
-    if (top === start) return;
-    const room = top - 6 - this.monArea.offsetTop;
-    this.monArea.style.height = `${room}px`;
-    const cv = this.monArea.querySelector('.mon canvas') as HTMLElement | null;
-    const h = cv?.offsetHeight ?? 0;
-    if (h > 0) this.monArea.style.setProperty('--mon-scale', String(Math.max(0.3, Math.min(1, (room - 20) / h))));
+    this.qui?.cv?.fit();
+    this.fitMon();
+    return ok;
+  }
+
+  /** Le bug rapetisse pour tenir dans sa zone. */
+  private fitMon(): void {
+    const pic = this.monEl?.firstElementChild as HTMLElement | null | undefined;
+    if (!pic?.offsetHeight) return;
+    const h = this.monArea.clientHeight - (this.level.boss ? 0 : 24);
+    const s = Math.min(1, Math.max(0, h) / pic.offsetHeight, this.monArea.clientWidth / pic.offsetWidth);
+    // à mi-taille, un pixel de dessin vaut un pixel d'écran : le dessin reste net
+    this.monArea.style.setProperty('--mon-scale', String(s < 1 && s >= 0.5 ? 0.5 : s));
+  }
+
+  /** Essaie les dispositions de la plus confortable à la plus serrée : rien ne doit défiler. */
+  private fitQ(): void {
+    const code = this.codeHost.style.display !== 'none';
+    const over = (): boolean =>
+      ['.win', '.qchoices', '.qexplain'].some((s) => {
+        const e = this.qHost.querySelector(s) as HTMLElement | null;
+        return !!e && e.scrollHeight > e.clientHeight + 1;
+      }) || Array.from(this.qHost.querySelectorAll('.ecu .rep')).some((r) => (r as HTMLElement).scrollWidth > (r as HTMLElement).clientWidth + 1);
+    for (const [cls, corps] of [['', 22], ['', 16.5], ['dense', 22], ['dense', 16.5]] as const) if (this.mode(code, 'duo', cls, 336, corps) && !over()) return;
+    if (code) for (const cls of ['', 'dense']) for (const top of [336, 270, 210, 150, 92]) {
+      this.mode(true, 'wide', cls, top);
+      if (!over()) return;
+    }
+    this.mode(code, code ? 'wide' : 'duo', 'dense tiny', 92);
   }
 
   private posOf(e: HTMLElement): { x: number; y: number } {
@@ -170,13 +231,13 @@ export class BattleScene implements Scene {
     return { x: (r.left + r.width / 2 - g.left) / s, y: (r.top - g.top) / s };
   }
 
-  private async banner(text: string, ms = 1100): Promise<void> {
+  private async banner(text: string, note = '', ms = note ? 2600 : 1100): Promise<void> {
     this.setLayout(false);
-    this.codeHost.innerHTML = '';
-    this.qHost.innerHTML = '';
-    const w = el('div', { class: 'win' }, [el('div', { class: 'qprompt', html: md(text), style: 'margin:auto 0' })]);
+    const w = el('div', { class: 'win annonce' }, [el('div', { class: 'qprompt', html: md(text) })]);
+    if (note) w.append(el('div', { class: 'mot', html: md(note) }));
     this.qHost.append(w);
-    await sleep(ms);
+    // la réplique se lit à son rythme : ENTRÉE ou un clic la passe
+    await waitConfirm(ms);
   }
 
   // ---------------- Déroulé ----------------
@@ -206,10 +267,10 @@ export class BattleScene implements Scene {
         director.shake();
         this.setLayout(false);
         await sleep(600);
-        await say(L.boss.taunt.map((t) => ({ text: t, portrait: def.id })));
+        await say(L.boss.taunt.map((t) => ({ text: t, who: def.name })));
       } else {
         const art = def.g === 'pl' ? ['Des', 'Attention, des', 'Oh non ! Des'] : def.g === 'f' ? ['Une', 'Attention, une', 'Oh non ! Une'] : ['Un', 'Attention, un', 'Oh non ! Un'];
-        await this.banner(`${pick(art)} **${def.name}** ${def.g === 'pl' ? 'apparaissent' : 'apparaît'} !`);
+        await this.banner(`${pick(art)} **${def.name}** ${def.g === 'pl' ? 'apparaissent' : 'apparaît'} !`, def.mot);
       }
       while (hp > 0) {
         if (this.done) return;
@@ -226,6 +287,7 @@ export class BattleScene implements Scene {
         });
         this.qui = qui;
         this.fitQ();
+        if (qui.cv) qui.cv.onGrow = () => this.fitQ();
         const correct = await qui.result;
         if (this.done) return;
         const ms = performance.now() - t0;
@@ -272,9 +334,7 @@ export class BattleScene implements Scene {
       }
       if (L.boss) {
         this.setLayout(false);
-        this.qHost.innerHTML = '';
-        this.codeHost.innerHTML = '';
-        await say(L.boss.defeat.map((t) => ({ text: t, portrait: def.id })));
+        await say(L.boss.defeat.map((t) => ({ text: t, who: def.name })));
       }
       await this.defeat(def);
     }
@@ -283,12 +343,14 @@ export class BattleScene implements Scene {
 
   private spawn(def: MonsterDef, hp: number): void {
     this.monEl?.remove();
-    const size = def.size ?? 32;
-    const scale = size >= 56 ? 4 : size >= 48 ? 5 : 6;
-    const m = el('div', { class: `mon appear ${def.glitch ? 'glitch' : ''}` });
-    m.append(monsterImage(def, scale), el('div', { class: 'shadow' }));
+    const swim = def.pack === 'c' && !def.floor;
+    const m = el('div', { class: `mon appear ${def.glitch ? 'glitch' : ''} ${swim ? 'swim' : ''} ${redrawn(def) ? 'neuf' : ''} ${this.level.boss ? 'boss' : ''}` });
+    // Rust, Python et JavaScript : jamais plus de deux pixels d'écran par pixel de dessin, un petit bug reste petit face à un boss
+    m.append(monsterImage(def, 620, 620, def.pack === 'rs' || def.pack === 'py' || def.pack === 'js' ? 2 : undefined));
+    if (!swim && !redrawn(def)) m.append(el('div', { class: 'shadow' }));
     this.monArea.append(m);
     this.monEl = m;
+    this.fitMon();
     setTimeout(() => m.classList.remove('appear'), 520);
     audio.sfx('appear');
     if (game.save.bugdex[def.id] === undefined) game.save.bugdex[def.id] = 0;
@@ -301,12 +363,15 @@ export class BattleScene implements Scene {
     if (!m) return;
     const slash = el('div', { class: `slash ${crit ? 'crit' : ''}` }, [el('i'), el('i'), el('i')]);
     m.append(slash);
+    const me = this.monArea.querySelector('.figurants');
+    me?.classList.add('go');
+    setTimeout(() => me?.classList.remove('go'), 420);
     audio.sfx(crit ? 'crit' : 'hit');
     m.classList.remove('hit');
     void m.offsetWidth;
     m.classList.add('hit');
     const p = this.posOf(m);
-    popText(p.x, p.y + 40, crit ? 'CRITIQUE !' : pick(['TOUCHÉ !', 'BIEN VU !', 'PAF !']), crit ? '#ff7ad9' : '#ffe27a', crit ? 28 : 22);
+    popText(p.x, p.y + 40, crit ? 'CRITIQUE !' : pick(['TOUCHÉ !', 'BIEN VU !', 'PAF !']), crit ? '#ffd23f' : '#ffffff', crit ? 34 : 27);
     if (this.combo >= 2) popText(p.x, p.y + 90, `COMBO x${this.combo}`, '#5fd8ff', 16);
     if (crit) director.shake();
     await sleep(520);
@@ -344,9 +409,6 @@ export class BattleScene implements Scene {
   }
 
   private async explain(q: Question, ok: boolean, answer: string, crit: boolean): Promise<void> {
-    this.qHost.style.top = '';
-    this.qHost.classList.remove('dense');
-    this.qHost.classList.add('tall');
     this.qHost.innerHTML = '';
     const title = ok
       ? (crit ? 'RAPIDE ET JUSTE !' : pick(['EXACT !', 'BIEN VU !', 'PARFAIT !', 'BRAVO !']))
@@ -356,11 +418,12 @@ export class BattleScene implements Scene {
     win.append(el('div', { class: 'qanswer', html: answer }));
     const ex = el('div', { class: 'qexplain duck' });
     const d = el('div', { class: 'mini-duck' });
-    const mentor = portraitCanvas('mentor', false, 2);
+    const mentor = portrait('mentor', 160, 150);
     if (mentor) d.append(mentor);
     ex.append(d, el('div', { html: md(q.explain) }));
     win.append(ex, el('div', { class: 'qcont', html: '<span class="key">ENTRÉE</span> continuer' }));
     this.qHost.append(win);
+    this.fitQ();
     await sleep(250);
     await waitConfirm();
     audio.sfx('cursor');
@@ -405,8 +468,6 @@ export class BattleScene implements Scene {
     game.persist();
 
     this.setLayout(false);
-    this.qHost.innerHTML = '';
-    this.codeHost.innerHTML = '';
     audio.music(bgm(boss ? 'bossvictory' : 'victory'));
     audio.sfx(boss ? 'bosswin' : 'victory');
     const w = el('div', { class: 'win gold results' });
@@ -440,7 +501,7 @@ export class BattleScene implements Scene {
     await sleep(300);
     await waitConfirm();
     w.remove();
-    if (isFinal && first) void director.go(new EndingScene(), { pack: this.p.pack });
+    if (isFinal && (first || game.test)) void director.go(new EndingScene(), { pack: this.p.pack });
     else void director.go(new MapScene(), { unlocked: first, from: this.p.node.i });
   }
 
@@ -502,7 +563,7 @@ export class BattleScene implements Scene {
     }
     const desc = el('div', { class: 'item-desc' });
     const opts = owned.map((id) => ({
-      label: `<div class="item-opt"><img class="px" src="${itemURL(itemArt(id), 2)}" width="32" height="32"><span>${itemName(id)}</span><span class="cnt">x${game.save.items[id]}</span></div>`,
+      label: `<div class="item-opt"><img src="${itemURL(itemArt(id))}"><span>${itemName(id)}</span><span class="cnt">x${game.save.items[id]}</span></div>`,
     }));
     const m = menu(box, opts, { cancel: true, onMove: (i) => (desc.textContent = itemDesc(owned[i])) });
     box.append(desc);

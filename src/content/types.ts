@@ -16,6 +16,13 @@ export interface Verify {
   fix?: string;
   /** Pour `choice` : le programme doit seulement compiler (comportement non déterministe). */
   compileOnly?: boolean;
+  /**
+   * Python : le programme doit s'arrêter sur cette exception (début de la dernière ligne du traceback,
+   * « ZeroDivisionError: division by zero »). Avec `compileError`, l'erreur de syntaxe attendue.
+   */
+  raises?: string;
+  /** Python : ce que l'utilisateur tape au clavier (lu par input()). */
+  stdin?: string;
 }
 
 interface QBase {
@@ -69,6 +76,8 @@ export interface LessonPage {
   code?: string;
   /** Ce qu'affiche le programme : montré dans un petit terminal sous le code. */
   out?: string;
+  /** L'exemple s'arrête sur cette erreur, affichée en rouge après la sortie (même format que `Verify.raises`). */
+  err?: string;
 }
 
 export interface Level {
@@ -86,7 +95,13 @@ export interface Level {
 export type Biome =
   | 'plains' | 'forest' | 'cave' | 'citadel' | 'swamp' | 'harbor' | 'snow' | 'volcano'
   // biomes sous-marins (cartouche C)
-  | 'lagoon' | 'reef' | 'wreck' | 'kelp' | 'heap' | 'sunken' | 'vents' | 'trench';
+  | 'lagoon' | 'reef' | 'wreck' | 'kelp' | 'heap' | 'sunken' | 'vents' | 'trench'
+  // jungle (cartouche Python)
+  | 'clearing' | 'river' | 'canopy' | 'village' | 'ruins' | 'falls' | 'temple' | 'sanctum'
+  // îles du ciel (cartouche JavaScript)
+  | 'skyisle' | 'windmill' | 'bridges' | 'bazaar' | 'lighthouse' | 'workshop' | 'storm' | 'clocktower'
+  // forge (cartouche Rust)
+  | 'cour' | 'fonderie' | 'prets' | 'moules' | 'quai' | 'engrenages' | 'horloge' | 'reacteur';
 
 export interface Zone {
   id: number;
@@ -106,6 +121,12 @@ export interface HighlightDef {
   lineComment: string;
   blockComment?: [string, string];
   preprocessor?: string;
+  /** Rust : `'a` est une durée de vie, `nom!` une macro, `0..3` un intervalle. */
+  rust?: boolean;
+  /** Python : chaînes entre triples guillemets et préfixes collés aux guillemets (f"…", r"…"). */
+  python?: boolean;
+  /** JavaScript : gabarits entre accents graves (sur plusieurs lignes), nombres 1_000 et 10n. */
+  js?: boolean;
 }
 
 export type ThemeItem = 'cafe' | 'canard' | 'trycatch' | 'doc';
@@ -114,7 +135,7 @@ export type ThemeItem = 'cafe' | 'canard' | 'trycatch' | 'doc';
 export interface Theme {
   mentor: { portrait: string; name: string; journal: string };
   merchant: { portrait: string; name: string; shop: string; shopDesc: string; hello: string[]; bye: string[] };
-  hero: 'adventurer' | 'diver';
+  hero: 'adventurer' | 'diver' | 'smith' | 'explorer' | 'aviator';
   /** Pistes du synthé maison (bande-son « SYNTHÉ MAISON »). */
   music?: Partial<Record<'map' | 'battle' | 'boss' | 'calm', string>>;
   /**
@@ -132,7 +153,8 @@ export interface Theme {
     castle: 'castle' | 'sunken';
     shop: 'house' | 'shell';
   };
-  compile: { file: string; run: string; sanitize: string };
+  /** `script` : le programme s'exécute tel quel, sans main() ni compilation (Python, JavaScript). `node` : erreurs affichées comme Node. */
+  compile: { file: string; run: string; sanitize: string; script?: boolean; node?: boolean };
   credits: [string, string][];
   tips: string[];
 }

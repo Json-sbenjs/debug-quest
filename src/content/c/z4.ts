@@ -6,9 +6,9 @@ export const Z4: Zone = {
   id: 4,
   name: 'Forêt de Varech',
   short: 'Tableaux',
-  tag: '-700 M',
+  tag: '−700 m',
   biome: 'kelp',
-  intro: 'La **Forêt de Varech**, à −700 mètres : des tableaux à perte de vue, et des chaînes qui ondulent jusqu’à leur `\'\\0\'`. Celui qui oublie le zéro final se perd dans la forêt… pour toujours.',
+  intro: 'Moins sept cents. **Forêt de Varech**. Les cases des **tableaux** sont posées au fond, numérotées à partir de zéro. Les **chaînes** montent le long des tiges et s’arrêtent au `\\0`. Sans lui, on lit dans le noir.',
   levels: [
     {
       id: '4-1',
@@ -576,10 +576,10 @@ export const Z4: Zone = {
       monsters: ['c_overflow'],
       boss: {
         taunt: [
-          'GRRROOOAAAR ! Je suis le **LÉVIATHAN DÉBORDEMENT** !',
-          'J’écris au-delà des tableaux, j’écrase la pile, je dévore les zéros terminaux… Ta mémoire sera mon festin !',
+          'Huit cases. Tu m’as donné **huit cases**. Compte mes dents.',
+          'J’écris la neuvième chez le voisin. La dixième aussi. Il ne dit jamais rien, le voisin. Pas tout de suite.',
         ],
-        defeat: ['Mes… écritures hors limites… stoppées…', 'Tu as vérifié… chaque taille… Impossible…'],
+        defeat: ['`i < 8`… Tu as fermé ma gueule avec un chevron.', 'Le voisin te remercie. Moi, je retourne dans mes huit cases.'],
       },
       lesson: [
         {

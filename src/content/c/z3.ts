@@ -6,9 +6,9 @@ export const Z3: Zone = {
   id: 3,
   name: 'Épave des Pointeurs',
   short: 'Pointeurs',
-  tag: '-300 M',
+  tag: '−300 m',
   biome: 'wreck',
-  intro: 'Une épave, à −300 mètres ! Ses cales sont pleines de **pointeurs** : certains mènent à un trésor, d’autres… nulle part. Ici, une adresse vaut de l’or, et un `NULL` vaut un naufrage.',
+  intro: 'Trois cents mètres. Une **épave**, lanternes encore allumées. Dans les cales, des **pointeurs** : chacun porte l’adresse d’une autre caisse. Avant d’ouvrir, vérifie qu’elle existe. `NULL`, on n’y touche pas.',
   levels: [
     {
       id: '3-1',
@@ -604,10 +604,10 @@ export const Z3: Zone = {
       monsters: ['c_ghostship'],
       boss: {
         taunt: [
-          'Ohé du bateau ! Je suis le **CAPITAINE FANTÔME** !',
-          'Mon navire a été libéré il y a des siècles… mais je pointe toujours dessus. Viens donc me déréférencer, si tu l’oses !',
+          'Mon navire est là, juste derrière moi. Regarde bien. J’ai son **adresse**.',
+          'On l’a libéré ? Et alors ? L’adresse, elle, n’a pas bougé. Déréférence-la donc, plongeur.',
         ],
-        defeat: ['Mon pointeur… se dissipe…', 'Enfin… quelqu’un a mis mon adresse… à NULL…'],
+        defeat: ['Derrière moi… il n’y a que des pointillés ?', 'Alors écris `p = NULL`. Que plus personne ne me suive jusque-là.'],
       },
       lesson: [
         {

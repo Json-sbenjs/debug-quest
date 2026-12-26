@@ -1,0 +1,2338 @@
+{
+"c/bernard": {
+"n": 8,
+"fps": 6
+},
+"c/c_arith": {
+"n": 8,
+"fps": 6
+},
+"c/c_arrow": {
+"n": 8,
+"fps": 8
+},
+"c/c_bitflip": {
+"n": 8,
+"fps": 5
+},
+"c/c_cast": {
+"n": 8,
+"fps": 8
+},
+"c/c_copy": {
+"n": 8,
+"fps": 8
+},
+"c/c_dangle": {
+"n": 8,
+"fps": 7
+},
+"c/c_deref": {
+"n": 8,
+"fps": 7
+},
+"c/c_double": {
+"n": 8,
+"fps": 7
+},
+"c/c_fnptr": {
+"n": 8,
+"fps": 5
+},
+"c/c_format": {
+"n": 8,
+"fps": 8
+},
+"c/c_ghostship": {
+"n": 8,
+"fps": 7
+},
+"c/c_heap": {
+"n": 8,
+"fps": 7
+},
+"c/c_hex": {
+"n": 16,
+"fps": 5
+},
+"c/c_leak": {
+"n": 8,
+"fps": 7
+},
+"c/c_list": {
+"n": 8,
+"fps": 6
+},
+"c/c_literal": {
+"n": 8,
+"fps": 7
+},
+"c/c_loop": {
+"n": 8,
+"fps": 8
+},
+"c/c_macro": {
+"n": 8,
+"fps": 4
+},
+"c/c_mask": {
+"n": 8,
+"fps": 6
+},
+"c/c_noyau": {
+"n": 8,
+"fps": 8
+},
+"c/c_nul": {
+"n": 8,
+"fps": 7
+},
+"c/c_null": {
+"n": 8,
+"fps": 8
+},
+"c/c_offby1": {
+"n": 8,
+"fps": 7
+},
+"c/c_overflow": {
+"n": 8,
+"fps": 6
+},
+"c/c_padding": {
+"n": 8,
+"fps": 6
+},
+"c/c_printf": {
+"n": 8,
+"fps": 7
+},
+"c/c_proto": {
+"n": 8,
+"fps": 7
+},
+"c/c_realloc": {
+"n": 8,
+"fps": 7
+},
+"c/c_semi": {
+"n": 8,
+"fps": 6
+},
+"c/c_seqpt": {
+"n": 8,
+"fps": 7
+},
+"c/c_serpent": {
+"n": 8,
+"fps": 7
+},
+"c/c_shift": {
+"n": 8,
+"fps": 5
+},
+"c/c_sign": {
+"n": 8,
+"fps": 5
+},
+"c/c_stack": {
+"n": 8,
+"fps": 7
+},
+"c/c_static": {
+"n": 16,
+"fps": 6
+},
+"c/c_strcpy": {
+"n": 8,
+"fps": 7
+},
+"c/c_titan": {
+"n": 8,
+"fps": 6
+},
+"c/c_union": {
+"n": 8,
+"fps": 4
+},
+"c/c_volatile": {
+"n": 8,
+"fps": 5
+},
+"c/c_wild": {
+"n": 8,
+"fps": 5
+},
+"c/canardo": {
+"n": 4,
+"fps": 4
+},
+"c/d-lagon": {
+"n": 4,
+"fps": 3
+},
+"c/d2-recif": {
+"n": 4,
+"fps": 3
+},
+"c/d3-epave": {
+"n": 4,
+"fps": 3
+},
+"c/d4-varech": {
+"n": 4,
+"fps": 3
+},
+"c/d5-tas": {
+"n": 4,
+"fps": 3
+},
+"c/d6-cite": {
+"n": 4,
+"fps": 3
+},
+"c/d7-cheminees": {
+"n": 4,
+"fps": 4
+},
+"c/d8-fosse": {
+"n": 4,
+"fps": 3
+},
+"c/dos": {
+"n": 4,
+"fps": 6
+},
+"c/heros": {
+"n": 4,
+"fps": 8
+},
+"c/m-boss2": {
+"n": 4,
+"fps": 4
+},
+"c/m-boss3": {
+"n": 4,
+"fps": 4
+},
+"c/m-boss4": {
+"n": 4,
+"fps": 4
+},
+"c/m-boss5": {
+"n": 4,
+"fps": 4
+},
+"c/m-boss6": {
+"n": 4,
+"fps": 4
+},
+"c/m-boss7": {
+"n": 4,
+"fps": 4
+},
+"c/m-boss8": {
+"n": 4,
+"fps": 5
+},
+"c/m-coquille": {
+"n": 4,
+"fps": 3
+},
+"c/m-cor1": {
+"n": 1,
+"fps": 1
+},
+"c/m-cor2": {
+"n": 1,
+"fps": 1
+},
+"c/m-cor3": {
+"n": 1,
+"fps": 1
+},
+"c/m-cor4": {
+"n": 1,
+"fps": 1
+},
+"c/m-cor5": {
+"n": 1,
+"fps": 1
+},
+"c/m-cor6": {
+"n": 1,
+"fps": 1
+},
+"c/m-cor7": {
+"n": 1,
+"fps": 1
+},
+"c/m-cor8": {
+"n": 1,
+"fps": 1
+},
+"c/m-corail0": {
+"n": 1,
+"fps": 1
+},
+"c/m-corail1": {
+"n": 1,
+"fps": 1
+},
+"c/m-corail2": {
+"n": 1,
+"fps": 1
+},
+"c/m-etoile": {
+"n": 1,
+"fps": 1
+},
+"c/m-fait": {
+"n": 1,
+"fps": 1
+},
+"c/m-ferme": {
+"n": 1,
+"fps": 1
+},
+"c/m-neuf": {
+"n": 6,
+"fps": 7
+},
+"c/m-or": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol1": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol2": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol3": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol4": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol5": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol6": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol7": {
+"n": 1,
+"fps": 1
+},
+"c/m-sol8": {
+"n": 1,
+"fps": 1
+},
+"c/m-tour": {
+"n": 4,
+"fps": 4
+},
+"c/m2-corail0": {
+"n": 1,
+"fps": 1
+},
+"c/m2-corail1": {
+"n": 1,
+"fps": 1
+},
+"c/m2-corail2": {
+"n": 1,
+"fps": 1
+},
+"c/m3-deco0": {
+"n": 1,
+"fps": 1
+},
+"c/m3-deco1": {
+"n": 1,
+"fps": 1
+},
+"c/m3-deco2": {
+"n": 1,
+"fps": 1
+},
+"c/m4-deco0": {
+"n": 1,
+"fps": 1
+},
+"c/m4-deco1": {
+"n": 1,
+"fps": 1
+},
+"c/m4-deco2": {
+"n": 1,
+"fps": 1
+},
+"c/m5-deco0": {
+"n": 1,
+"fps": 1
+},
+"c/m5-deco1": {
+"n": 1,
+"fps": 1
+},
+"c/m5-deco2": {
+"n": 1,
+"fps": 1
+},
+"c/m6-deco0": {
+"n": 1,
+"fps": 1
+},
+"c/m6-deco1": {
+"n": 1,
+"fps": 1
+},
+"c/m6-deco2": {
+"n": 1,
+"fps": 1
+},
+"c/m7-deco0": {
+"n": 1,
+"fps": 1
+},
+"c/m7-deco1": {
+"n": 1,
+"fps": 1
+},
+"c/m7-deco2": {
+"n": 1,
+"fps": 1
+},
+"c/m8-deco0": {
+"n": 1,
+"fps": 1
+},
+"c/m8-deco1": {
+"n": 1,
+"fps": 1
+},
+"c/m8-deco2": {
+"n": 1,
+"fps": 1
+},
+"c/o-bulle": {
+"n": 1,
+"fps": 1
+},
+"c/o-canard": {
+"n": 1,
+"fps": 1
+},
+"c/o-coque": {
+"n": 1,
+"fps": 1
+},
+"c/o-man": {
+"n": 1,
+"fps": 1
+},
+"c/octet": {
+"n": 8,
+"fps": 6
+},
+"commun/cart-c": {
+"n": 1,
+"fps": 1
+},
+"commun/cart-cpp": {
+"n": 1,
+"fps": 1
+},
+"commun/cart-js": {
+"n": 1,
+"fps": 1
+},
+"commun/cart-py": {
+"n": 1,
+"fps": 1
+},
+"commun/cart-rs": {
+"n": 1,
+"fps": 1
+},
+"commun/cart-vide": {
+"n": 1,
+"fps": 1
+},
+"commun/i-check": {
+"n": 1,
+"fps": 1
+},
+"commun/i-coin": {
+"n": 1,
+"fps": 1
+},
+"commun/i-cross": {
+"n": 1,
+"fps": 1
+},
+"commun/i-cursor": {
+"n": 1,
+"fps": 1
+},
+"commun/i-down": {
+"n": 1,
+"fps": 1
+},
+"commun/i-heart": {
+"n": 1,
+"fps": 1
+},
+"commun/i-lock": {
+"n": 1,
+"fps": 1
+},
+"commun/i-star": {
+"n": 1,
+"fps": 1
+},
+"commun/i-starOff": {
+"n": 1,
+"fps": 1
+},
+"commun/logo": {
+"n": 1,
+"fps": 1
+},
+"commun/titre": {
+"n": 1,
+"fps": 1
+},
+"cpp/abstract": {
+"n": 8,
+"fps": 6
+},
+"cpp/ambiguous": {
+"n": 8,
+"fps": 7
+},
+"cpp/autotrap": {
+"n": 8,
+"fps": 6
+},
+"cpp/canardo": {
+"n": 4,
+"fps": 4
+},
+"cpp/coin": {
+"n": 8,
+"fps": 6
+},
+"cpp/constbreak": {
+"n": 8,
+"fps": 8
+},
+"cpp/copycat": {
+"n": 8,
+"fps": 7
+},
+"cpp/d-ciel": {
+"n": 1,
+"fps": 1
+},
+"cpp/d-nuages": {
+"n": 1,
+"fps": 1
+},
+"cpp/d-sol": {
+"n": 1,
+"fps": 1
+},
+"cpp/d2-feuillage": {
+"n": 1,
+"fps": 1
+},
+"cpp/d2-foret": {
+"n": 1,
+"fps": 1
+},
+"cpp/d3-fond": {
+"n": 1,
+"fps": 1
+},
+"cpp/d4-fond": {
+"n": 1,
+"fps": 1
+},
+"cpp/d5-fond": {
+"n": 4,
+"fps": 3
+},
+"cpp/d6-fond": {
+"n": 4,
+"fps": 3
+},
+"cpp/d7-fond": {
+"n": 1,
+"fps": 1
+},
+"cpp/d8-fond": {
+"n": 4,
+"fps": 4
+},
+"cpp/danglambda": {
+"n": 8,
+"fps": 7
+},
+"cpp/dangling": {
+"n": 8,
+"fps": 7
+},
+"cpp/datarace": {
+"n": 8,
+"fps": 8
+},
+"cpp/deducer": {
+"n": 8,
+"fps": 5
+},
+"cpp/diamond": {
+"n": 8,
+"fps": 7
+},
+"cpp/dos": {
+"n": 4,
+"fps": 6
+},
+"cpp/doublefree": {
+"n": 8,
+"fps": 7
+},
+"cpp/errwall": {
+"n": 8,
+"fps": 5
+},
+"cpp/heros": {
+"n": 4,
+"fps": 8
+},
+"cpp/hider": {
+"n": 8,
+"fps": 6
+},
+"cpp/hydra": {
+"n": 8,
+"fps": 6
+},
+"cpp/infloop": {
+"n": 8,
+"fps": 8
+},
+"cpp/invaliter": {
+"n": 8,
+"fps": 7
+},
+"cpp/kraken": {
+"n": 8,
+"fps": 7
+},
+"cpp/leak": {
+"n": 8,
+"fps": 4
+},
+"cpp/m-arbre0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-arbre1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-arbre2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-boss2": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-boss3": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-boss4": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-boss5": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-boss6": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-boss7": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-boss8": {
+"n": 4,
+"fps": 5
+},
+"cpp/m-boutique": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-chateau": {
+"n": 4,
+"fps": 4
+},
+"cpp/m-cor1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-cor2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-cor3": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-cor4": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-cor5": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-cor6": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-cor7": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-cor8": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-fait": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-ferme": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-fleur": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-neuf": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-or": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol3": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol4": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol5": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol6": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol7": {
+"n": 1,
+"fps": 1
+},
+"cpp/m-sol8": {
+"n": 1,
+"fps": 1
+},
+"cpp/m2-arbre0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m2-arbre1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m2-arbre2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m2-champi": {
+"n": 1,
+"fps": 1
+},
+"cpp/m3-deco0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m3-deco1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m3-deco2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m4-deco0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m4-deco1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m4-deco2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m5-deco0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m5-deco1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m5-deco2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m6-deco0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m6-deco1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m6-deco2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m7-deco0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m7-deco1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m7-deco2": {
+"n": 1,
+"fps": 1
+},
+"cpp/m8-deco0": {
+"n": 1,
+"fps": 1
+},
+"cpp/m8-deco1": {
+"n": 1,
+"fps": 1
+},
+"cpp/m8-deco2": {
+"n": 1,
+"fps": 1
+},
+"cpp/norecurse": {
+"n": 8,
+"fps": 8
+},
+"cpp/novirtual": {
+"n": 8,
+"fps": 7
+},
+"cpp/nullghost": {
+"n": 8,
+"fps": 7
+},
+"cpp/o-cafe": {
+"n": 1,
+"fps": 1
+},
+"cpp/o-canard": {
+"n": 1,
+"fps": 1
+},
+"cpp/o-doc": {
+"n": 1,
+"fps": 1
+},
+"cpp/o-trycatch": {
+"n": 1,
+"fps": 1
+},
+"cpp/offbyone": {
+"n": 8,
+"fps": 9
+},
+"cpp/outofrange": {
+"n": 8,
+"fps": 7
+},
+"cpp/overflow": {
+"n": 8,
+"fps": 7
+},
+"cpp/phantomkey": {
+"n": 8,
+"fps": 6
+},
+"cpp/private": {
+"n": 8,
+"fps": 4
+},
+"cpp/ramette": {
+"n": 8,
+"fps": 6
+},
+"cpp/segfault": {
+"n": 8,
+"fps": 8
+},
+"cpp/semicolon": {
+"n": 8,
+"fps": 7
+},
+"cpp/sfinae": {
+"n": 8,
+"fps": 5
+},
+"cpp/shadow": {
+"n": 8,
+"fps": 7
+},
+"cpp/shallow": {
+"n": 8,
+"fps": 7
+},
+"cpp/sharedcycle": {
+"n": 8,
+"fps": 6
+},
+"cpp/slicing": {
+"n": 8,
+"fps": 6
+},
+"cpp/stackoverflow": {
+"n": 8,
+"fps": 7
+},
+"cpp/typo": {
+"n": 8,
+"fps": 8
+},
+"cpp/ub": {
+"n": 8,
+"fps": 7
+},
+"cpp/uncaught": {
+"n": 8,
+"fps": 8
+},
+"cpp/uninit": {
+"n": 8,
+"fps": 6
+},
+"cpp/useaftermove": {
+"n": 8,
+"fps": 6
+},
+"cpp/wildptr": {
+"n": 8,
+"fps": 8
+},
+"js/canardo": {
+"n": 4,
+"fps": 4
+},
+"js/d-b2": {
+"n": 6,
+"fps": 6
+},
+"js/d-b3": {
+"n": 6,
+"fps": 6
+},
+"js/d-b4": {
+"n": 6,
+"fps": 6
+},
+"js/d-b5": {
+"n": 6,
+"fps": 6
+},
+"js/d-b6": {
+"n": 6,
+"fps": 6
+},
+"js/d-b7": {
+"n": 6,
+"fps": 6
+},
+"js/d-b8": {
+"n": 6,
+"fps": 6
+},
+"js/d-hangar": {
+"n": 1,
+"fps": 1
+},
+"js/d-ilots": {
+"n": 6,
+"fps": 5
+},
+"js/d-z2": {
+"n": 6,
+"fps": 6
+},
+"js/d-z3": {
+"n": 6,
+"fps": 6
+},
+"js/d-z4": {
+"n": 6,
+"fps": 6
+},
+"js/d-z5": {
+"n": 6,
+"fps": 6
+},
+"js/d-z6": {
+"n": 6,
+"fps": 6
+},
+"js/d-z7": {
+"n": 6,
+"fps": 6
+},
+"js/d-z8": {
+"n": 6,
+"fps": 6
+},
+"js/dos": {
+"n": 4,
+"fps": 6
+},
+"js/heros": {
+"n": 4,
+"fps": 8
+},
+"js/ile1": {
+"n": 1,
+"fps": 1
+},
+"js/ile2": {
+"n": 1,
+"fps": 1
+},
+"js/ile3": {
+"n": 1,
+"fps": 1
+},
+"js/ile4": {
+"n": 1,
+"fps": 1
+},
+"js/ile5": {
+"n": 1,
+"fps": 1
+},
+"js/ile6": {
+"n": 1,
+"fps": 1
+},
+"js/ile7": {
+"n": 1,
+"fps": 1
+},
+"js/ile8": {
+"n": 1,
+"fps": 1
+},
+"js/js_all": {
+"n": 24,
+"fps": 7
+},
+"js/js_arrow": {
+"n": 24,
+"fps": 9
+},
+"js/js_automaton": {
+"n": 20,
+"fps": 8
+},
+"js/js_await": {
+"n": 24,
+"fps": 8
+},
+"js/js_bind": {
+"n": 20,
+"fps": 8
+},
+"js/js_bracket": {
+"n": 24,
+"fps": 7
+},
+"js/js_chain": {
+"n": 20,
+"fps": 6
+},
+"js/js_class": {
+"n": 24,
+"fps": 9
+},
+"js/js_closure": {
+"n": 24,
+"fps": 8
+},
+"js/js_concat": {
+"n": 16,
+"fps": 9
+},
+"js/js_const": {
+"n": 16,
+"fps": 9
+},
+"js/js_cyclone": {
+"n": 20,
+"fps": 9
+},
+"js/js_eqeq": {
+"n": 18,
+"fps": 7
+},
+"js/js_falsy": {
+"n": 24,
+"fps": 7
+},
+"js/js_hoist": {
+"n": 20,
+"fps": 8
+},
+"js/js_index": {
+"n": 24,
+"fps": 8
+},
+"js/js_json": {
+"n": 24,
+"fps": 8
+},
+"js/js_log": {
+"n": 16,
+"fps": 9
+},
+"js/js_loop": {
+"n": 16,
+"fps": 10
+},
+"js/js_lord": {
+"n": 20,
+"fps": 8
+},
+"js/js_map": {
+"n": 24,
+"fps": 8
+},
+"js/js_method": {
+"n": 24,
+"fps": 8
+},
+"js/js_mutate": {
+"n": 20,
+"fps": 8
+},
+"js/js_null": {
+"n": 20,
+"fps": 7
+},
+"js/js_nullish": {
+"n": 20,
+"fps": 6
+},
+"js/js_pending": {
+"n": 20,
+"fps": 9
+},
+"js/js_promise": {
+"n": 24,
+"fps": 7
+},
+"js/js_prop": {
+"n": 20,
+"fps": 9
+},
+"js/js_ref": {
+"n": 24,
+"fps": 8
+},
+"js/js_reject": {
+"n": 20,
+"fps": 8
+},
+"js/js_return": {
+"n": 20,
+"fps": 9
+},
+"js/js_scope": {
+"n": 16,
+"fps": 9
+},
+"js/js_sort": {
+"n": 24,
+"fps": 8
+},
+"js/js_super": {
+"n": 24,
+"fps": 8
+},
+"js/js_switch": {
+"n": 16,
+"fps": 8
+},
+"js/js_throw": {
+"n": 20,
+"fps": 9
+},
+"js/js_timeout": {
+"n": 24,
+"fps": 6
+},
+"js/js_typeof": {
+"n": 18,
+"fps": 6
+},
+"js/js_undef": {
+"n": 16,
+"fps": 9
+},
+"js/js_yield": {
+"n": 24,
+"fps": 7
+},
+"js/m-boss1": {
+"n": 6,
+"fps": 5
+},
+"js/m-boss2": {
+"n": 6,
+"fps": 5
+},
+"js/m-boss3": {
+"n": 6,
+"fps": 5
+},
+"js/m-boss4": {
+"n": 6,
+"fps": 5
+},
+"js/m-boss5": {
+"n": 6,
+"fps": 5
+},
+"js/m-boss6": {
+"n": 6,
+"fps": 5
+},
+"js/m-boss7": {
+"n": 6,
+"fps": 5
+},
+"js/m-boss8": {
+"n": 6,
+"fps": 5
+},
+"js/m-boutique": {
+"n": 8,
+"fps": 6
+},
+"js/m-cascade": {
+"n": 6,
+"fps": 10
+},
+"js/m-cor1": {
+"n": 1,
+"fps": 1
+},
+"js/m-cor2": {
+"n": 1,
+"fps": 1
+},
+"js/m-cor3": {
+"n": 1,
+"fps": 1
+},
+"js/m-cor4": {
+"n": 1,
+"fps": 1
+},
+"js/m-cor5": {
+"n": 1,
+"fps": 1
+},
+"js/m-cor6": {
+"n": 1,
+"fps": 1
+},
+"js/m-cor7": {
+"n": 1,
+"fps": 1
+},
+"js/m-cor8": {
+"n": 1,
+"fps": 1
+},
+"js/m-dirigeable": {
+"n": 4,
+"fps": 10
+},
+"js/m-fait": {
+"n": 1,
+"fps": 1
+},
+"js/m-ferme": {
+"n": 1,
+"fps": 1
+},
+"js/m-horloge": {
+"n": 8,
+"fps": 6
+},
+"js/m-mer": {
+"n": 1,
+"fps": 1
+},
+"js/m-moulin": {
+"n": 6,
+"fps": 7
+},
+"js/m-nacelle": {
+"n": 1,
+"fps": 1
+},
+"js/m-neuf": {
+"n": 8,
+"fps": 10
+},
+"js/m-or": {
+"n": 1,
+"fps": 1
+},
+"js/m-orage": {
+"n": 8,
+"fps": 7
+},
+"js/m-phare": {
+"n": 8,
+"fps": 6
+},
+"js/m-pylone": {
+"n": 1,
+"fps": 1
+},
+"js/m-roue": {
+"n": 6,
+"fps": 8
+},
+"js/o-barbe": {
+"n": 1,
+"fps": 1
+},
+"js/o-canard": {
+"n": 1,
+"fps": 1
+},
+"js/o-console": {
+"n": 1,
+"fps": 1
+},
+"js/o-parachute": {
+"n": 1,
+"fps": 1
+},
+"js/pepin": {
+"n": 8,
+"fps": 6
+},
+"js/tictac": {
+"n": 8,
+"fps": 6
+},
+"py/canardo": {
+"n": 4,
+"fps": 4
+},
+"py/coco": {
+"n": 8,
+"fps": 6
+},
+"py/d-canopee": {
+"n": 6,
+"fps": 7
+},
+"py/d-cascades": {
+"n": 6,
+"fps": 7
+},
+"py/d-clairiere": {
+"n": 6,
+"fps": 7
+},
+"py/d-fleuve": {
+"n": 6,
+"fps": 7
+},
+"py/d-ruines": {
+"n": 6,
+"fps": 7
+},
+"py/d-sanctuaire": {
+"n": 6,
+"fps": 7
+},
+"py/d-temple": {
+"n": 6,
+"fps": 7
+},
+"py/d-village": {
+"n": 6,
+"fps": 7
+},
+"py/dos": {
+"n": 4,
+"fps": 6
+},
+"py/heros": {
+"n": 4,
+"fps": 8
+},
+"py/m-boss1": {
+"n": 4,
+"fps": 5
+},
+"py/m-boss2": {
+"n": 4,
+"fps": 5
+},
+"py/m-boss3": {
+"n": 4,
+"fps": 5
+},
+"py/m-boss4": {
+"n": 4,
+"fps": 5
+},
+"py/m-boss5": {
+"n": 4,
+"fps": 5
+},
+"py/m-boss6": {
+"n": 4,
+"fps": 5
+},
+"py/m-boss7": {
+"n": 4,
+"fps": 5
+},
+"py/m-boss8": {
+"n": 4,
+"fps": 5
+},
+"py/m-boutique": {
+"n": 4,
+"fps": 5
+},
+"py/m-cor1": {
+"n": 1,
+"fps": 1
+},
+"py/m-cor2": {
+"n": 1,
+"fps": 1
+},
+"py/m-cor3": {
+"n": 1,
+"fps": 1
+},
+"py/m-cor4": {
+"n": 1,
+"fps": 1
+},
+"py/m-cor5": {
+"n": 1,
+"fps": 1
+},
+"py/m-cor6": {
+"n": 1,
+"fps": 1
+},
+"py/m-cor7": {
+"n": 1,
+"fps": 1
+},
+"py/m-cor8": {
+"n": 1,
+"fps": 1
+},
+"py/m-fait": {
+"n": 1,
+"fps": 1
+},
+"py/m-ferme": {
+"n": 1,
+"fps": 1
+},
+"py/m-neuf": {
+"n": 6,
+"fps": 7
+},
+"py/m-or": {
+"n": 1,
+"fps": 1
+},
+"py/m1-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m1-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m1-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m1-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m1-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/m2-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m2-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m2-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m2-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m2-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/m3-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m3-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m3-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m3-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m3-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/m4-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m4-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m4-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m4-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m4-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/m5-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m5-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m5-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m5-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m5-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/m6-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m6-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m6-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m6-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m6-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/m7-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m7-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m7-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m7-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m7-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/m8-deco0": {
+"n": 1,
+"fps": 1
+},
+"py/m8-deco1": {
+"n": 1,
+"fps": 1
+},
+"py/m8-deco2": {
+"n": 1,
+"fps": 1
+},
+"py/m8-deco3": {
+"n": 1,
+"fps": 1
+},
+"py/m8-deco4": {
+"n": 1,
+"fps": 1
+},
+"py/monty": {
+"n": 8,
+"fps": 6
+},
+"py/o-canard": {
+"n": 1,
+"fps": 1
+},
+"py/o-coco": {
+"n": 1,
+"fps": 1
+},
+"py/o-feuille": {
+"n": 1,
+"fps": 1
+},
+"py/o-parchemin": {
+"n": 1,
+"fps": 1
+},
+"py/portrait": {
+"n": 1,
+"fps": 1
+},
+"py/py_alias": {
+"n": 12,
+"fps": 7
+},
+"py/py_args": {
+"n": 12,
+"fps": 5
+},
+"py/py_attr": {
+"n": 12,
+"fps": 6
+},
+"py/py_break": {
+"n": 12,
+"fps": 8
+},
+"py/py_classvar": {
+"n": 12,
+"fps": 7
+},
+"py/py_compr": {
+"n": 12,
+"fps": 7
+},
+"py/py_deco": {
+"n": 12,
+"fps": 6
+},
+"py/py_default": {
+"n": 12,
+"fps": 5
+},
+"py/py_dict": {
+"n": 12,
+"fps": 6
+},
+"py/py_div": {
+"n": 12,
+"fps": 8
+},
+"py/py_equal": {
+"n": 12,
+"fps": 8
+},
+"py/py_except": {
+"n": 12,
+"fps": 6
+},
+"py/py_finally": {
+"n": 12,
+"fps": 6
+},
+"py/py_gil": {
+"n": 12,
+"fps": 6
+},
+"py/py_immut": {
+"n": 12,
+"fps": 8
+},
+"py/py_import": {
+"n": 12,
+"fps": 6
+},
+"py/py_indent": {
+"n": 12,
+"fps": 8
+},
+"py/py_index": {
+"n": 12,
+"fps": 7
+},
+"py/py_key": {
+"n": 12,
+"fps": 7
+},
+"py/py_lambda": {
+"n": 12,
+"fps": 9
+},
+"py/py_late": {
+"n": 12,
+"fps": 5
+},
+"py/py_mro": {
+"n": 12,
+"fps": 5
+},
+"py/py_none": {
+"n": 12,
+"fps": 6
+},
+"py/py_print": {
+"n": 12,
+"fps": 7
+},
+"py/py_quote": {
+"n": 12,
+"fps": 8
+},
+"py/py_range": {
+"n": 12,
+"fps": 8
+},
+"py/py_recur": {
+"n": 12,
+"fps": 5
+},
+"py/py_scope": {
+"n": 12,
+"fps": 6
+},
+"py/py_self": {
+"n": 12,
+"fps": 8
+},
+"py/py_set": {
+"n": 12,
+"fps": 6
+},
+"py/py_slice": {
+"n": 12,
+"fps": 7
+},
+"py/py_sort": {
+"n": 12,
+"fps": 6
+},
+"py/py_super": {
+"n": 12,
+"fps": 6
+},
+"py/py_truthy": {
+"n": 12,
+"fps": 8
+},
+"py/py_tuple": {
+"n": 12,
+"fps": 9
+},
+"py/py_type": {
+"n": 12,
+"fps": 7
+},
+"py/py_value": {
+"n": 12,
+"fps": 6
+},
+"py/py_while": {
+"n": 12,
+"fps": 8
+},
+"py/py_yield": {
+"n": 12,
+"fps": 5
+},
+"py/py_zero": {
+"n": 12,
+"fps": 7
+},
+"rs/canardo": {
+"n": 4,
+"fps": 4
+},
+"rs/d-cour": {
+"n": 6,
+"fps": 7
+},
+"rs/d-fonderie": {
+"n": 6,
+"fps": 7
+},
+"rs/d-galerie": {
+"n": 6,
+"fps": 7
+},
+"rs/d-horloge": {
+"n": 6,
+"fps": 7
+},
+"rs/d-moules": {
+"n": 6,
+"fps": 7
+},
+"rs/d-prets": {
+"n": 6,
+"fps": 7
+},
+"rs/d-quai": {
+"n": 6,
+"fps": 7
+},
+"rs/d-reacteur": {
+"n": 6,
+"fps": 7
+},
+"rs/dos": {
+"n": 4,
+"fps": 6
+},
+"rs/escarbille": {
+"n": 8,
+"fps": 7
+},
+"rs/heros": {
+"n": 4,
+"fps": 8
+},
+"rs/m-boss1": {
+"n": 4,
+"fps": 5
+},
+"rs/m-boss2": {
+"n": 4,
+"fps": 5
+},
+"rs/m-boss3": {
+"n": 4,
+"fps": 5
+},
+"rs/m-boss4": {
+"n": 4,
+"fps": 5
+},
+"rs/m-boss5": {
+"n": 4,
+"fps": 5
+},
+"rs/m-boss6": {
+"n": 4,
+"fps": 5
+},
+"rs/m-boss7": {
+"n": 4,
+"fps": 5
+},
+"rs/m-boss8": {
+"n": 4,
+"fps": 6
+},
+"rs/m-boutique": {
+"n": 4,
+"fps": 5
+},
+"rs/m-cor1": {
+"n": 1,
+"fps": 1
+},
+"rs/m-cor2": {
+"n": 1,
+"fps": 1
+},
+"rs/m-cor3": {
+"n": 1,
+"fps": 1
+},
+"rs/m-cor4": {
+"n": 1,
+"fps": 1
+},
+"rs/m-cor5": {
+"n": 1,
+"fps": 1
+},
+"rs/m-cor6": {
+"n": 1,
+"fps": 1
+},
+"rs/m-cor7": {
+"n": 1,
+"fps": 1
+},
+"rs/m-cor8": {
+"n": 1,
+"fps": 1
+},
+"rs/m-fait": {
+"n": 1,
+"fps": 1
+},
+"rs/m-ferme": {
+"n": 1,
+"fps": 1
+},
+"rs/m-neuf": {
+"n": 6,
+"fps": 7
+},
+"rs/m-or": {
+"n": 1,
+"fps": 1
+},
+"rs/m1-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m1-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m1-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m1-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/m2-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m2-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m2-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m2-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/m3-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m3-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m3-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m3-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/m4-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m4-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m4-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m4-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/m5-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m5-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m5-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m5-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/m6-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m6-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m6-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m6-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/m7-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m7-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m7-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m7-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/m8-deco0": {
+"n": 1,
+"fps": 1
+},
+"rs/m8-deco1": {
+"n": 1,
+"fps": 1
+},
+"rs/m8-deco2": {
+"n": 1,
+"fps": 1
+},
+"rs/m8-deco3": {
+"n": 1,
+"fps": 1
+},
+"rs/o-cafe": {
+"n": 1,
+"fps": 1
+},
+"rs/o-canard": {
+"n": 1,
+"fps": 1
+},
+"rs/o-doc": {
+"n": 1,
+"fps": 1
+},
+"rs/o-trycatch": {
+"n": 1,
+"fps": 1
+},
+"rs/pince": {
+"n": 8,
+"fps": 6
+},
+"rs/r_alias": {
+"n": 14,
+"fps": 8
+},
+"rs/r_automate": {
+"n": 8,
+"fps": 8
+},
+"rs/r_borne": {
+"n": 14,
+"fps": 8
+},
+"rs/r_boucle": {
+"n": 12,
+"fps": 8
+},
+"rs/r_brut": {
+"n": 16,
+"fps": 8
+},
+"rs/r_capture": {
+"n": 14,
+"fps": 8
+},
+"rs/r_champ": {
+"n": 14,
+"fps": 8
+},
+"rs/r_checker": {
+"n": 8,
+"fps": 8
+},
+"rs/r_cle": {
+"n": 14,
+"fps": 8
+},
+"rs/r_coeur": {
+"n": 8,
+"fps": 9
+},
+"rs/r_copie": {
+"n": 14,
+"fps": 8
+},
+"rs/r_cycle": {
+"n": 14,
+"fps": 8
+},
+"rs/r_debord": {
+"n": 14,
+"fps": 8
+},
+"rs/r_double": {
+"n": 12,
+"fps": 8
+},
+"rs/r_duree": {
+"n": 16,
+"fps": 8
+},
+"rs/r_enclume": {
+"n": 8,
+"fps": 8
+},
+"rs/r_err": {
+"n": 14,
+"fps": 8
+},
+"rs/r_fil": {
+"n": 16,
+"fps": 8
+},
+"rs/r_fondeur": {
+"n": 8,
+"fps": 8
+},
+"rs/r_fourneau": {
+"n": 8,
+"fps": 9
+},
+"rs/r_from": {
+"n": 14,
+"fps": 8
+},
+"rs/r_horloger": {
+"n": 8,
+"fps": 7
+},
+"rs/r_immut": {
+"n": 12,
+"fps": 8
+},
+"rs/r_iter": {
+"n": 16,
+"fps": 8
+},
+"rs/r_macro": {
+"n": 12,
+"fps": 8
+},
+"rs/r_macro2": {
+"n": 14,
+"fps": 8
+},
+"rs/r_match": {
+"n": 12,
+"fps": 8
+},
+"rs/r_moule": {
+"n": 8,
+"fps": 8
+},
+"rs/r_moved": {
+"n": 14,
+"fps": 8
+},
+"rs/r_none": {
+"n": 14,
+"fps": 8
+},
+"rs/r_orphelin": {
+"n": 14,
+"fps": 8
+},
+"rs/r_paresse": {
+"n": 16,
+"fps": 8
+},
+"rs/r_pendante": {
+"n": 14,
+"fps": 8
+},
+"rs/r_prete": {
+"n": 14,
+"fps": 8
+},
+"rs/r_question": {
+"n": 14,
+"fps": 8
+},
+"rs/r_rebut": {
+"n": 14,
+"fps": 8
+},
+"rs/r_refcell": {
+"n": 16,
+"fps": 8
+},
+"rs/r_self": {
+"n": 14,
+"fps": 8
+},
+"rs/r_semi": {
+"n": 12,
+"fps": 8
+},
+"rs/r_send": {
+"n": 14,
+"fps": 8
+},
+"rs/r_taille": {
+"n": 12,
+"fps": 8
+},
+"rs/r_trait": {
+"n": 16,
+"fps": 8
+},
+"rs/r_tranche": {
+"n": 14,
+"fps": 8
+},
+"rs/r_type": {
+"n": 8,
+"fps": 8
+},
+"rs/r_unwrap": {
+"n": 16,
+"fps": 8
+},
+"rs/r_utf8": {
+"n": 14,
+"fps": 8
+},
+"rs/r_variant": {
+"n": 14,
+"fps": 8
+},
+"rs/r_verrou": {
+"n": 14,
+"fps": 8
+}
+}

@@ -57,9 +57,13 @@ export interface Settings {
   soundtrack: 'files' | 'synth';
   text: 0 | 1 | 2;
   crt: boolean;
+  /** Version de l'habillage : à la refonte graphique, l'effet cathodique est coupé une fois. */
+  look?: number;
 }
 
 const SAVE_KEY = 'debugquest.save.v1';
+/** La partie de test vit à part : elle ne touche jamais à la vraie sauvegarde. */
+const TEST_KEY = 'debugquest.test.v1';
 const SETTINGS_KEY = 'debugquest.settings.v1';
 
 function readJSON<T>(key: string): T | null {
@@ -85,8 +89,10 @@ export function xpForNext(lvl: number): number {
 
 class GameState {
   save: SaveData = GameState.fresh('HÉROS');
-  settings: Settings = { master: 0.8, music: 0.6, sfx: 0.7, soundtrack: 'files', text: 1, crt: true };
+  settings: Settings = { master: 0.8, music: 0.6, sfx: 0.7, soundtrack: 'files', text: 1, crt: false, look: 2 };
   lang = 'cpp';
+  /** Vrai pendant la partie de test (tout est déjà terminé). */
+  test = false;
   private sessionStart = performance.now();
 
   static fresh(name: string): SaveData {
@@ -108,7 +114,7 @@ class GameState {
 
   loadSettings(): void {
     const s = readJSON<Partial<Settings>>(SETTINGS_KEY);
-    if (s) this.settings = { ...this.settings, ...s };
+    if (s) this.settings = { ...this.settings, ...s, ...(s.look === 2 ? {} : { crt: false, look: 2 }) };
   }
   saveSettings(): void {
     writeJSON(SETTINGS_KEY, this.settings);
@@ -121,13 +127,34 @@ class GameState {
   load(): boolean {
     const s = readJSON<SaveData>(SAVE_KEY);
     if (!s || s.v !== 1) return false;
+    this.test = false;
     const base = GameState.fresh(s.name);
     this.save = { ...base, ...s, items: { ...base.items, ...s.items }, stats: { ...base.stats, ...s.stats } };
     this.sessionStart = performance.now();
     return true;
   }
 
+  /** Partie de test : tous les niveaux à 3 étoiles, bugdex plein, de quoi encaisser et acheter. */
+  testGame(levels: Record<string, string[]>, zones: Record<string, number>, bugs: string[]): void {
+    this.test = true;
+    const s = GameState.fresh('TEST');
+    Object.assign(s, { lvl: 30, hp: 999, maxHp: 999, gold: 9999, items: { cafe: 9, canard: 9, trycatch: 9, doc: 9 } });
+    for (const [lang, ids] of Object.entries(levels)) {
+      s.langs[lang] = {
+        pos: 0,
+        cleared: Object.fromEntries(ids.map((id) => [id, 3])),
+        lessons: [...ids, ...Array.from({ length: zones[lang] }, (_, i) => `zone:${i}`)],
+        finished: true,
+      };
+    }
+    for (const id of bugs) s.bugdex[id] = 1;
+    this.save = s;
+    this.sessionStart = performance.now();
+    this.persist();
+  }
+
   newGame(name: string): void {
+    this.test = false;
     this.save = GameState.fresh(name || 'HÉROS');
     this.sessionStart = performance.now();
     this.persist();
@@ -138,7 +165,7 @@ class GameState {
     const now = performance.now();
     this.save.stats.playMs += now - this.sessionStart;
     this.sessionStart = now;
-    return writeJSON(SAVE_KEY, this.save);
+    return writeJSON(this.test ? TEST_KEY : SAVE_KEY, this.save);
   }
 
   peek(): SaveData | null {

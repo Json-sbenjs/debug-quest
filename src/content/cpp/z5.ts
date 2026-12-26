@@ -7,7 +7,7 @@ export const Z5: Zone = {
   name: 'Marais de l’Héritage',
   short: 'Héritage',
   biome: 'swamp',
-  intro: 'Le **Marais de l’Héritage**. Les classes y descendent les unes des autres, et les appels virtuels se perdent dans la brume. Gare au slicing !',
+  intro: 'Le **Marais de l’Héritage**. On a cloué des noms sur les arbres : Animal, Oiseau, Canard. J’ai de la famille ici. Regarde où tu coupes, coin.',
   levels: [
     {
       id: '5-1',
@@ -711,8 +711,14 @@ export const Z5: Zone = {
       goal: 6,
       monsters: ['novirtual'],
       boss: {
-        taunt: ['Mouhahaha… Je suis la **LICHE DU DESTRUCTEUR**.', 'Ton `delete` ne détruira que la moitié de moi… car mon destructeur n’est PAS virtuel !'],
-        defeat: ['Mon destructeur… était donc… virtuel…', 'Override… partout… je disparais… entièrement…'],
+        taunt: [
+          'Tu as fait `delete` sur moi. J’ai senti quelque chose… à gauche.',
+          'Je suis la **LICHE DU DESTRUCTEUR**. Mon `~Base()` n’est pas `virtual`. Il me reste donc une moitié pour toi.',
+        ],
+        defeat: [
+          '`virtual`… tu l’as écrit… devant le tilde…',
+          'L’autre moitié… s’en va aussi… Enfin entière…',
+        ],
       },
       lesson: [
         { text: 'La Liche du Destructeur hante ceux qui oublient `virtual`. Elle se nourrit d’objets à moitié détruits et de polymorphisme tranché.' },

@@ -7,7 +7,7 @@ export const Z3: Zone = {
   name: 'Grottes des Pointeurs',
   short: 'Pointeurs',
   biome: 'cave',
-  intro: 'Les **Grottes des Pointeurs**… Ici, tout est adresse, et un pas de travers mène au segfault. Garde ta lampe allumée : les pointeurs sauvages rôdent !',
+  intro: 'Baisse la tête, le plafond pique. Dans les **Grottes des Pointeurs**, les panneaux donnent des adresses, pas des noms. L’un d’eux indique `0x00`. Ne le suis pas, coin.',
   levels: [
     {
       id: '3-1',
@@ -525,8 +525,14 @@ export const Z3: Zone = {
       goal: 6,
       monsters: ['segfault'],
       boss: {
-        taunt: ['Erreur de segmentation… (core dumped). HÉ HÉ HÉ.', 'Je suis **SEGFAULT** ! Un seul pointeur de travers… et ton programme s’écrase !'],
-        defeat: ['Impossible… AddressSanitizer… m’a trouvé…', 'Initialise… tes… pointeurs…'],
+        taunt: [
+          'Tu as entendu ce bruit ? C’était ton programme.',
+          'Je suis **SEGFAULT**. Touche une adresse qui n’est pas à toi, une seule… et je te laisse le trognon.',
+        ],
+        defeat: [
+          'La ligne exacte… AddressSanitizer t’a donné… la ligne exacte…',
+          'Initialise-les… ils ne piqueront… plus personne…',
+        ],
       },
       lesson: [
         { text: 'SEGFAULT, l’erreur de segmentation : le système tue ton programme quand il touche une mémoire interdite. Ses complices : `nullptr`, pointeurs pendants, débordements…' },

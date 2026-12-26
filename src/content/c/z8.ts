@@ -6,9 +6,9 @@ export const Z8: Zone = {
   id: 8,
   name: 'Fosse du Noyau',
   short: 'Le Noyau',
-  tag: '-11 000 M',
+  tag: '−11 000 m',
   biome: 'trench',
-  intro: 'La **Fosse du Noyau**, tout au fond : −11 000 mètres. Macros, pointeurs de fonction, `volatile`… et partout, le **comportement indéfini**. Le Noyau corrompu nous attend. Courage, plongeur !',
+  intro: 'Moins onze mille. **Fosse du Noyau**. Plus de lumière, sauf la sienne. Macros, pointeurs de fonction, `volatile`. Et le **comportement indéfini** : là où la norme se tait, il décide. Je reste sur la fréquence.',
   levels: [
     {
       id: '8-1',
@@ -691,11 +691,11 @@ export const Z8: Zone = {
       monsters: ['c_noyau'],
       boss: {
         taunt: [
-          '… … BZZZT. JE SUIS **LE NOYAU CORROMPU**.',
-          'LE COMPORTEMENT INDÉFINI M’A INFECTÉ. ICI, `i = i++` VAUT CE QUE JE VEUX, ET LES DÉMONS SORTENT DES NEZ.',
-          'POUR ME RÉPARER, IL TE FAUDRA TOUT CE QUE TU AS APPRIS. PRÉPARE-TOI, PLONGEUR.',
+          '… … LECTURE. UN PLONGEUR. OU ZÉRO. OU **DEUX**.',
+          '`i = i++`. LA NORME NE DIT RIEN. ALORS JE RÉPONDS CE QUE JE VEUX, ET JAMAIS DEUX FOIS LA MÊME CHOSE.',
+          'MES ANNEAUX NE TOURNENT PLUS ENSEMBLE. ESSAIE DONC DE LES RECALER.',
         ],
-        defeat: ['ERREUR… ERREUR… COMPORTEMENT… DÉFINI…', 'Je… compile… sans un seul avertissement… Merci… plongeur…'],
+        defeat: ['ANNEAU UN… CALÉ. ANNEAU DEUX… CALÉ.', '`i = i + 1`. UNE SEULE ÉCRITURE. Une seule réponse. C’est… reposant.'],
       },
       lesson: [
         {

@@ -3,19 +3,12 @@ import { input, type InputEv } from '../engine/input';
 import { audio } from '../engine/audio';
 import { el, escapeHtml, frSpaces } from '../engine/util';
 import { game } from '../game/state';
-import { duckCanvas, ramCanvas, octoCanvas, crabCanvas, heroSprite } from '../art/sprites';
+import { heroImg, isNpc, npcImg } from '../art/sprites';
 import { MONSTER_BY_ID, monsterImage } from '../art/monsters';
 import { theme } from '../game/theme';
 
-/** Personnages : 'duck'/'ram' (C++), 'octo'/'crab' (C), 'mentor'/'merchant' (ceux de la cartouche), 'hero', ou un id de monstre. */
-export type Portrait = 'duck' | 'ram' | 'octo' | 'crab' | 'mentor' | 'merchant' | 'hero' | string | null;
-
-const NPC: Record<string, (scale: number, blink: boolean) => HTMLCanvasElement> = {
-  duck: duckCanvas,
-  ram: ramCanvas,
-  octo: octoCanvas,
-  crab: crabCanvas,
-};
+/** Personnages : 'duck'/'ram' (C++), 'octo'/'crab' (C), 'pince'/'escarbille' (Rust), 'python'/'parrot' (Python), 'owl'/'pigeon' (JavaScript), 'mentor'/'merchant' (ceux de la cartouche), 'hero', ou un id de monstre. */
+export type Portrait = 'duck' | 'ram' | 'octo' | 'crab' | 'pince' | 'escarbille' | 'mentor' | 'merchant' | 'hero' | string | null;
 
 /** Résout 'mentor' / 'merchant' vers le personnage de la cartouche en cours. */
 function resolvePortrait(p: string): string {
@@ -34,39 +27,31 @@ export function overlay(): HTMLElement {
   return document.getElementById('overlay')!;
 }
 
-function clone(src: HTMLCanvasElement): HTMLCanvasElement {
-  const c = document.createElement('canvas');
-  c.width = src.width;
-  c.height = src.height;
-  c.className = 'px';
-  c.getContext('2d')!.drawImage(src, 0, 0);
-  return c;
-}
-
-export function portraitCanvas(p: Portrait, blink = false, scale = 4): HTMLCanvasElement | null {
+/** Personnage ajusté dans une boîte w × h. */
+export function portrait(p: Portrait, w: number, h: number): HTMLElement | null {
   if (!p) return null;
   p = resolvePortrait(p);
-  const npc = NPC[p];
-  if (npc) return npc(scale, blink);
-  if (p === 'hero') return clone(heroSprite('down', 0, scale * 2, theme().hero));
+  if (isNpc(p)) return npcImg(p, w, h);
+  if (p === 'hero') return heroImg(w, h);
   const m = MONSTER_BY_ID[p];
-  if (m) return monsterImage(m, Math.max(1, Math.floor(128 / (m.size ?? 32))));
-  return null;
+  return m ? monsterImage(m, w, h) : null;
 }
 
-const WHO: Record<string, string> = { duck: 'PROF. COIN', ram: 'RAMETTE', octo: 'CAP. OCTET', crab: 'BERNARD' };
+const WHO: Record<string, string> = { duck: 'Professeur Coin', ram: 'RAMette', octo: 'Capitaine Octet', crab: 'Bernard', pince: 'Maître Pince', escarbille: 'Escarbille', python: 'Monty', parrot: 'Coco', owl: 'Tic-Tac', pigeon: 'Pépin' };
 
 // ---------- Mini-markup : `code` et **gras** ----------
 interface Seg { t: string; tag: '' | 'code' | 'b' }
 export function parseMarkup(s: string): Seg[] {
   const out: Seg[] = [];
-  const re = /`([^`]+)`|\*\*([^*]+)\*\*/g;
+  // une étoile seule reste permise dans le gras : **Canon *mut**
+  const re = /`([^`]+)`|\*\*((?:[^*]|\*(?!\*))+)\*\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > last) out.push({ t: s.slice(last, m.index), tag: '' });
     if (m[1] !== undefined) out.push({ t: m[1], tag: 'code' });
-    else out.push({ t: m[2], tag: 'b' });
+    // du code au milieu du gras : **Cœur `unsafe`**
+    else m[2].split('`').forEach((t, i) => t && out.push({ t, tag: i % 2 ? 'code' : 'b' }));
     last = re.lastIndex;
   }
   if (last < s.length) out.push({ t: s.slice(last), tag: '' });
@@ -80,7 +65,7 @@ export function renderMarkup(segs: Seg[], upTo = Infinity): string {
   let html = '';
   for (const s of segs) {
     if (left <= 0) break;
-    // « → » n'existe pas dans les polices pixel : on le dessine en CSS (classe .arr).
+    // « → » est trop fine dans la police : on la dessine en CSS (classe .arr).
     const raw = s.t.slice(0, left);
     const part = escapeHtml(s.tag === 'code' ? raw : frSpaces(raw)).replace(/→/g, '<i class="arr"></i>');
     left -= s.t.length;
@@ -136,25 +121,13 @@ export function say(lines: (Line | string)[], opts: { portrait?: Portrait; who?:
     let i = -1;
     let typing = false;
     let skip: (() => void) | null = null;
-    let blinkTimer = 0;
-    let currentPortrait: Portrait = null;
 
     const setPortrait = (p: Portrait) => {
-      currentPortrait = p;
       pWrap.innerHTML = '';
-      const c = portraitCanvas(p);
+      const c = portrait(p, 304, 280);
       pWrap.style.display = c ? '' : 'none';
       if (c) pWrap.append(c);
     };
-    blinkTimer = window.setInterval(() => {
-      if (!currentPortrait || !NPC[resolvePortrait(currentPortrait)]) return;
-      const c = portraitCanvas(currentPortrait, true);
-      if (!c) return;
-      pWrap.innerHTML = '';
-      pWrap.append(c);
-      setTimeout(() => { if (box.isConnected) setPortrait(currentPortrait); }, 140);
-    }, 2600);
-
     const advance = () => {
       if (typing) {
         skip?.();
@@ -192,7 +165,6 @@ export function say(lines: (Line | string)[], opts: { portrait?: Portrait; who?:
     });
     const cleanup = () => {
       pop();
-      clearInterval(blinkTimer);
       box.remove();
     };
     advance();
@@ -218,6 +190,8 @@ export function menu(parent: HTMLElement, opts: MenuOpt[], cfg: {
   start?: number;
   cancel?: boolean;
   horizontal?: boolean;
+  /** Réponses en deux colonnes : haut/bas change de rangée, gauche/droite de colonne. */
+  grid?: boolean;
   onMove?: (i: number) => void;
   cls?: string;
   shortcuts?: 'digits' | 'letters' | 'none';
@@ -269,7 +243,13 @@ export function menu(parent: HTMLElement, opts: MenuOpt[], cfg: {
   const prevKey = cfg.horizontal ? 'left' : 'up';
   const nextKey = cfg.horizontal ? 'right' : 'down';
   const pop = input.push((e) => {
-    if (e.action === prevKey) move(sel - 1);
+    if (cfg.grid && (e.action === 'up' || e.action === 'down')) {
+      const to = sel + (e.action === 'up' ? -2 : 2);
+      if (to >= 0 && to < opts.length) move(to);
+    } else if (cfg.grid && (e.action === 'left' || e.action === 'right')) {
+      const to = sel ^ 1;
+      if (to < opts.length && (to > sel) === (e.action === 'right')) move(to);
+    } else if (e.action === prevKey) move(sel - 1);
     else if (e.action === nextKey) move(sel + 1);
     else if (e.action === 'confirm' && !e.repeat) choose();
     else if (e.action === 'cancel' && cfg.cancel && !e.repeat) {
@@ -329,10 +309,15 @@ export function popText(x: number, y: number, text: string, color = '#fff', size
   setTimeout(() => p.remove(), 1200);
 }
 
-/** Attend ENTRÉE (ou un clic). */
-export function waitConfirm(): Promise<void> {
+/** Attend ENTRÉE (ou un clic) ; avec `ms`, passe tout seul au bout de ce délai. */
+export function waitConfirm(ms = 0): Promise<void> {
   return new Promise((resolve) => {
+    let over = false;
+    const timer = ms ? window.setTimeout(() => done(), ms) : 0;
     const done = () => {
+      if (over) return;
+      over = true;
+      clearTimeout(timer);
       pop();
       window.removeEventListener('pointerdown', onPtr);
       resolve();
@@ -341,6 +326,8 @@ export function waitConfirm(): Promise<void> {
     const pop = input.push((e) => {
       if ((e.action === 'confirm' || e.action === 'cancel') && !e.repeat) done();
     });
-    setTimeout(() => window.addEventListener('pointerdown', onPtr), 50);
+    setTimeout(() => {
+      if (!over) window.addEventListener('pointerdown', onPtr);
+    }, 50);
   });
 }

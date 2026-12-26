@@ -6,9 +6,9 @@ export const Z6: Zone = {
   id: 6,
   name: 'Cité Engloutie',
   short: 'Structures',
-  tag: '-3 000 M',
+  tag: '−3 000 m',
   biome: 'sunken',
-  intro: 'La **Cité Engloutie**, à −3 000 mètres ! Ses bâtisseurs assemblaient tout en **structures** : champs, unions, listes chaînées… et des octets de **padding** cachés entre les pierres.',
+  intro: 'Trois mille mètres. **Cité Engloutie**. Ici on bâtissait en **structures** : des champs posés l’un sur l’autre, et du vide entre eux pour l’alignement. Compte les pierres, puis compte les trous.',
   levels: [
     {
       id: '6-1',
@@ -882,10 +882,10 @@ export const Z6: Zone = {
       monsters: ['c_titan'],
       boss: {
         taunt: [
-          'BOUM… BOUM… Je suis le **TITAN DE CORAIL** !',
-          'Je suis une struct colossale, bourrée de padding et de pointeurs vers nulle part. Mes champs sont mal alignés… et ma liste ne finit jamais !',
+          'Vingt-quatre octets. **Dix** seulement sont à moi. Le reste, c’est du vide que je porte.',
+          'Un `char`, sept trous. Un pointeur. Un `char`, sept trous. Voilà mille ans que personne n’a rangé mes champs.',
         ],
-        defeat: ['Mes champs… se désalignent…', 'Bien joué… petit maillon… Ma liste… s’arrête… sur NULL…'],
+        defeat: ['Le pointeur d’abord… puis les deux `char`, côte à côte…', 'Seize octets. Je tiens debout avec seize octets. Passe, la porte est ouverte.'],
       },
       lesson: [
         {

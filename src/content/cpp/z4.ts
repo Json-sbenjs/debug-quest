@@ -7,7 +7,7 @@ export const Z4: Zone = {
   name: 'Citadelle des Classes',
   short: 'Classes',
   biome: 'citadel',
-  intro: 'La **Citadelle des Classes** ! Ici, les données vivent dans des objets bien gardés : public, private, constructeurs… et destructeurs. Respecte l’encapsulation, coin !',
+  intro: 'La **Citadelle des Classes**, au soleil couchant. Lis les bannières : `public`, on entre ; `private`, on frappe, et on n’entre pas. Celle avec un `~`, c’est la sortie.',
   levels: [
     {
       id: '4-1',
@@ -674,8 +674,14 @@ export const Z4: Zone = {
       goal: 6,
       monsters: ['doublefree'],
       boss: {
-        taunt: ['Deux têtes… deux delete… UNE SEULE ALLOCATION !', 'Je suis le **DRAGON DOUBLE FREE**. Copie-moi superficiellement, et je dévorerai ton tas !'],
-        defeat: ['Une copie… profonde… ? Impossible…', 'Règle de trois… règle de zéro… je… me libère…'],
+        taunt: [
+          '« C’est à moi de la libérer. » « Non, à moi. »',
+          'Nous sommes le **DRAGON DOUBLE FREE**. Deux têtes, deux `delete`. Une seule caisse.',
+        ],
+        defeat: [
+          '« Il a fait… une copie profonde. » « Chacun… la sienne ? »',
+          '« Alors on n’a plus… de raison de… » « Non. »',
+        ],
       },
       lesson: [
         { text: 'Le Dragon Double Free a deux têtes et un seul repas : il libère deux fois la même mémoire. Son arme favorite : la **copie superficielle**.' },
