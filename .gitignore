@@ -8,3 +8,5 @@ __pycache__/
 design/tests/sorties/
 design/tests/package-lock.json
 *.whl
+# le jeu livré (60 Mo) se télécharge dans les Releases GitHub
+/debug-quest.html

@@ -37,7 +37,7 @@ des **musiques et bruitages libres de droits** (licence CC0, de Juhani Junkala e
 
 ### Option 1 : sans rien installer
 
-Ouvre **`debug-quest.html`** (à la racine de ce dossier) dans ton navigateur (Chrome, Firefox, Edge…). C’est le jeu complet dans un seul fichier (environ 60 Mo, musiques comprises), qui marche même hors-ligne. Sur GitHub : ouvre le fichier, puis bouton de téléchargement (« Download raw file »).
+Télécharge **[`debug-quest.html`](https://github.com/Json-sbenjs/debug-quest/releases/latest/download/debug-quest.html)** depuis la page des [versions](https://github.com/Json-sbenjs/debug-quest/releases/latest), puis ouvre-le dans ton navigateur (Chrome, Firefox, Edge…). C’est le jeu complet dans un seul fichier (environ 60 Mo, musiques comprises), qui marche même hors-ligne.
 
 ### Option 2 : en local avec Node.js (développement)
 
@@ -55,7 +55,7 @@ Autres commandes :
 ```bash
 npm run dev:test       # le jeu avec la « PARTIE DE TEST » au menu titre (ou npm run start:test)
 npm run build          # version de production dans dist/
-npm run build:single   # un seul fichier HTML dans dist-single/index.html (à copier dans debug-quest.html pour le livrer)
+npm run build:single   # un seul fichier HTML dans dist-single/index.html (à renommer debug-quest.html et à joindre à une Release GitHub)
 npm run preview        # sert la version de production
 npm run typecheck      # vérification TypeScript
 npm run verify         # vérifie les 1 450 questions avec g++, gcc, rustc, python3 et node (voir plus bas)
@@ -199,7 +199,6 @@ design/
   CHARTE-*.md             règles graphiques de chaque cartouche
   pixel/                  scripts Python qui dessinent les planches de src/art/px
   tests/                  contrôles du jeu dans Chrome, voir design/tests/README.md
-debug-quest.html          le jeu complet en un seul fichier
 scripts/verify.ts         vérification des questions avec g++, gcc, rustc, python3 et node
 dev/gallery.html          galerie de tous les sprites (npm start puis /dev/gallery.html)
 ```
