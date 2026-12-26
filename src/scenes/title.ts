@@ -25,7 +25,7 @@ export class TitleScene implements Scene {
     );
     const press = el('div', { class: 'press blink', text: 'Appuie sur ENTRÉE' });
     this.wrap.append(press);
-    this.wrap.append(el('div', { class: 'title-foot', text: '© 2026 · un RPG pour apprendre à coder · cartouches C++ et C' }));
+    this.wrap.append(el('div', { class: 'title-foot', text: '© 2026 · un RPG pour apprendre à coder · cartouches C++, C, Rust, Python et JS' }));
     director.root.append(this.wrap);
     if (audio.ctx) audio.music(bgm('title'));
     void this.run(press);

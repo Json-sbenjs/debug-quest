@@ -1,7 +1,7 @@
 {
   "name": "debug-quest",
   "version": "1.0.0",
-  "description": "DEBUG QUEST — un RPG rétro pour apprendre les langages de programmation (cartouches C++ et C)",
+  "description": "DEBUG QUEST — un RPG rétro pour apprendre les langages de programmation (cartouches C++, C, Rust, Python et JS)",
   "scripts": {
     "start": "vite --open",
     "dev": "vite --open",
