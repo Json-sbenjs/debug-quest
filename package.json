@@ -5,6 +5,8 @@
   "scripts": {
     "start": "vite --open",
     "dev": "vite --open",
+    "start:test": "vite --open --mode test",
+    "dev:test": "vite --open --mode test",
     "build": "tsc --noEmit && vite build",
     "build:single": "tsc --noEmit && vite build --mode single",
     "preview": "vite preview --open",

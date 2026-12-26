@@ -26,7 +26,7 @@ Pour chaque cartouche :
 
 Les dessins sont en **pixel art animé**, avec une direction artistique par cartouche : aplats francs en plein soleil pour le C++ (dans l’esprit de *Hyper Light Drifter*), créatures lumineuses dans le noir pour le C (dans l’esprit d’*ANIMAL WELL*), métal en fusion la nuit pour le Rust (dans l’esprit de *Noita*), jungle en plein jour pour le Python (dans l’esprit d’*Arco*, avec des boss à la *Primal Planet*), îles volantes et machines à ressorts pour le JavaScript (dans l’esprit de *Doloc Town*, avec des boss à la *Clockwork Ambrosia* et une carte à la *Cloudwright*). Les règles sont dans `design/CHARTE-CPP.md`, `CHARTE-C.md`, `CHARTE-RUST.md`, `CHARTE-PYTHON.md` et `CHARTE-JS.md`.
 
-**Partie de test** (menu titre) : tout est terminé à 3 étoiles, 999 PV, objets au maximum, et les touches 1 à 8 changent de zone sur la carte. Elle est neuve à chaque lancement et ne touche pas à la vraie sauvegarde.
+**Partie de test** (absente du jeu normal ; `npm run dev:test` l’ajoute au menu titre) : tout est terminé à 3 étoiles, 999 PV, objets au maximum, et les touches 1 à 8 changent de zone sur la carte. Elle est neuve à chaque lancement et ne touche pas à la vraie sauvegarde.
 
 Pour le son, deux bandes-son au choix dans les options :
 des **musiques et bruitages libres de droits** (licence CC0, de Juhani Junkala et, pour la forge du Rust et le ciel du JavaScript, d’autres musiciens cités dans `CREDITS-AUDIO.md`), ou le **synthé chiptune maison** généré par TypeScript.
@@ -53,6 +53,7 @@ npm start          # ouvre http://localhost:5173
 Autres commandes :
 
 ```bash
+npm run dev:test       # le jeu avec la « PARTIE DE TEST » au menu titre (ou npm run start:test)
 npm run build          # version de production dans dist/
 npm run build:single   # un seul fichier HTML dans dist-single/index.html (à copier dans debug-quest.html pour le livrer)
 npm run preview        # sert la version de production
@@ -227,6 +228,10 @@ dq.battle('1-1', 'c-1-1-d')      // … en commençant par une question précise
 dq.unlockAll()                   // débloque tous les niveaux
 dq.map()                         // retour à la carte
 ```
+
+## Licence
+
+Le code et les dessins sont sous licence **MIT**, voir `LICENSE`. Les musiques et bruitages (CC0) et les polices (SIL Open Font License) gardent leur propre licence.
 
 ## Crédits
 

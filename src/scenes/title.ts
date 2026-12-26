@@ -13,6 +13,9 @@ import { NameScene } from './nameentry';
 import { CartridgeScene } from './cartridge';
 import { openOptions } from './pause';
 
+/** « Partie de test » au menu : seulement avec `npm run dev:test`, jamais dans le jeu livré. */
+const MODE_TEST = import.meta.env.MODE === 'test';
+
 export class TitleScene implements Scene {
   private bd = new TitleBackdrop();
   private wrap!: HTMLElement;
@@ -49,8 +52,8 @@ export class TitleScene implements Scene {
       const m = menu(box, [
         { label: 'NOUVELLE PARTIE' },
         { label: 'CONTINUER', disabled: !has },
-        { label: 'PARTIE DE TEST' },
         { label: 'OPTIONS' },
+        ...(MODE_TEST ? [{ label: 'PARTIE DE TEST' }] : []),
       ], { start: has ? 1 : 0, cls: 'ui' });
       if (has) {
         const s = game.peek();
@@ -68,7 +71,7 @@ export class TitleScene implements Scene {
         void director.go(new CartridgeScene(), { mode: 'continue' });
         return;
       }
-      if (k === 2) {
+      if (MODE_TEST && k === 3) {
         const ids = (p: (typeof PACKS)[number]) => p.zones.flatMap((z) => z.levels.map((l) => l.id));
         game.testGame(
           Object.fromEntries(PACKS.map((p) => [p.id, ids(p)])),
@@ -78,7 +81,7 @@ export class TitleScene implements Scene {
         void director.go(new CartridgeScene(), { mode: 'continue' });
         return;
       }
-      if (k === 3) {
+      if (k === 2) {
         const w = el('div', { class: 'win options-win' });
         overlay().append(w);
         await openOptions(w);
