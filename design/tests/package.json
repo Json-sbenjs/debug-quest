@@ -1,15 +1,8 @@
 {
-  "name": "dq-test",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "name": "debug-quest-tests",
+  "private": true,
+  "description": "Contrôles de DEBUG QUEST dans Chrome (voir README.md)",
+  "type": "module",
   "dependencies": {
     "puppeteer-core": "^26.3.0"
   }

@@ -1,6 +1,6 @@
-// Questions jamais affichées par sweep.mjs : on les ouvre une à une par le vrai chemin (carte → combat) et on mesure la question puis l'explication.
+// Questions jamais affichées par questions.mjs : on les ouvre une à une par le vrai chemin (carte → combat) et on mesure la question puis l'explication.
 import {open,entrer,sleep} from './lib.mjs'; import fs from 'fs'; const b=await open();
-await Promise.all(['cpp','c','rs','py','js'].map(async L=>{const vu=new Set(JSON.parse(fs.readFileSync(`sweep-${L}.json`)).filter(r=>r.ph).map(r=>r.id+r.ph));
+await Promise.all(['cpp','c','rs','py','js'].map(async L=>{const vu=new Set(JSON.parse(fs.readFileSync(`sorties/questions-${L}.json`)).filter(r=>r.ph).map(r=>r.id+r.ph));
  const p=await entrer(b,L); const tout=await p.evaluate(()=>dq.director.current.nodes.filter(n=>n.level).flatMap(n=>n.level.questions.map(q=>[n.level.id,q.id])));
  const T=tout.filter(([,q])=>!vu.has(q+'Q')||!vu.has(q+'E')); let k=0,mal=[],n=0; const errs=[];
  const w=async(p)=>{await p.evaluate(()=>{const st=window.setTimeout;window.setTimeout=(f,t,...a)=>st(f,(t||0)/8,...a)});while(k<T.length){const [id,q]=T[k++];

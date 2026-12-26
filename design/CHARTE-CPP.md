@@ -1,7 +1,6 @@
 # Charte — C++, Le Royaume du C++
 
 **Idée : des aplats francs en plein soleil.** Tout est taillé en facettes, comme du papier découpé en pixels. Inspiration validée : *Hyper Light Drifter* (couleurs saturées, grandes silhouettes, héros minuscule), palette courte à la *Neverway*.
-Pilote : `pilotes/pixel2-royaume.png`.
 
 ## Palette de la zone 1
 | Rôle | Teintes |
@@ -42,7 +41,7 @@ Définies dans `design/pixel/outils_cpp.py`. Chaque zone a une heure et un motif
 5. **Une étiquette porte son propre fond** (`pancarte`), sinon elle disparaît sur certains décors.
 6. **Interface** : bloc nuit, barre épaisse en dessous, onglet prune. La réponse choisie devient or, sa lettre rouge, et sort du rang vers la gauche.
 
-## Règles communes aux deux cartouches
+## Règles communes à toutes les cartouches
 - **Un pixel de dessin = 2 px à l'écran** (grille de 640 × 360). Jamais d'agrandissement non entier, sauf pour les vignettes du Bugdex.
 - **Police : Departure Mono**, nette à 11, 22, 33, 44 px (16,5 px pour les textes longs). Pas de gras : on accentue par la couleur. Sous 16,5 px, le code passe en IBM Plex Mono.
 - **Le code et les réponses restent toujours lisibles** : blocs presque opaques, texte clair.
@@ -59,7 +58,7 @@ Le héros a toujours les pieds sur un sol visible : le décor, la butte du boss 
 
 ## Ajouter ou retoucher un dessin
 1. Écrire la fonction dans `design/pixel/sprites_cpp.py` (zone 1) ou `sprites_cppN.py` (zone N, pièces communes dans `outils_cpp.py`) et l'inscrire dans `G` : clé → (fonction, images par seconde, marge en bas). La clé d'un bug est son identifiant.
-2. Depuis `design/pixel` : `../.venv/bin/python exporter.py ../../src/art/px cpp/<clé>` (sans clé : tout, en 35 s environ ; jamais deux exports en même temps, ils écrivent le même index). Demande pillow, numpy, scipy, fonttools, brotli.
+2. Depuis `design/pixel` : `../.venv/bin/python exporter.py ../../src/art/px cpp/<clé>` (sans clé : tout, en 35 s environ ). Demande pillow, numpy, scipy, fonttools, brotli.
 3. `apercu.py ../../src/art/px planche.png cpp/<clé>` pour relire. Le jeu charge les planches tout seul ; un bug sans planche garde son ancien dessin.
 
 ## La voix du Professeur Coin

@@ -22,24 +22,24 @@ Les fichiers ont été convertis pour le jeu : volume harmonisé (-17 LUFS pour 
 |---|---|---|
 | `title.mp3` | Juhani Junkala [Retro Game Music Pack] Title Screen | écran titre, nom du héros, choix de la cartouche |
 | `victory.mp3` | Juhani Junkala [Retro Game Music Pack] Ending | écran de victoire, fin de la cartouche et crédits |
-| `battle1.mp3` | Juhani Junkala [Retro Game Music Pack] Level 1 | combats (C++ zone 1 · C zone 2) |
-| `battle2.mp3` | Juhani Junkala [Chiptune Adventures] 1. Stage 1 | combats (C++ zones 2 et 6 · C zones 1 et 6) |
-| `battle3.mp3` | Juhani Junkala [Retro Game Music Pack] Level 2 | combats (C++ zones 3 et 7 · C zone 4) |
-| `battle4.mp3` | Juhani Junkala [Chiptune Adventures] 2. Stage 2 | combats (C++ zone 4 · C zones 3 et 7) |
-| `battle5.mp3` | Juhani Junkala [Retro Game Music Pack] Level 3 | combats (C++ zones 5 et 8 · C zones 5 et 8) |
-| `boss.mp3` | Juhani Junkala [Chiptune Adventures] 3. Boss Fight | boss de zone |
-| `shop.mp3` | Juhani Junkala [Chiptune Adventures] 4. Stage Select | boutique |
-| `grasslands.mp3` | Exploration1 - Grasslands | carte : Prairie des Bases (C++) · Récif des Fonctions (C) |
+| `battle1.mp3` | Juhani Junkala [Retro Game Music Pack] Level 1 | combats (C++ zone 1 · C zone 2 · Python zones 1 et 6) |
+| `battle2.mp3` | Juhani Junkala [Chiptune Adventures] 1. Stage 1 | combats (C++ zones 2 et 6 · C zones 1 et 6 · Python zone 2) |
+| `battle3.mp3` | Juhani Junkala [Retro Game Music Pack] Level 2 | combats (C++ zones 3 et 7 · C zone 4 · Python zones 3 et 7) |
+| `battle4.mp3` | Juhani Junkala [Chiptune Adventures] 2. Stage 2 | combats (C++ zone 4 · C zones 3 et 7 · Python zone 4) |
+| `battle5.mp3` | Juhani Junkala [Retro Game Music Pack] Level 3 | combats (C++ zones 5 et 8 · C zones 5 et 8 · Python zones 5 et 8) |
+| `boss.mp3` | Juhani Junkala [Chiptune Adventures] 3. Boss Fight | boss de zone (C++, C et Python) |
+| `shop.mp3` | Juhani Junkala [Chiptune Adventures] 4. Stage Select | boutique des cinq cartouches |
+| `grasslands.mp3` | Exploration1 - Grasslands | carte : Prairie des Bases (C++) · Récif des Fonctions (C) · Fleuve des Conditions (Python) |
 | `military.mp3` | Exploration2 - Military Base | carte : Citadelle des Classes (C++) |
-| `mines.mp3` | Exploration3 - Tha'el Mines | carte : Grottes des Pointeurs (C++) · Grottes du Tas (C) |
-| `nights.mp3` | Exploration4 - Prairie Nights | carte : Forêt des Fonctions (C++) · Forêt de Varech (C) |
-| `sneaking.mp3` | Exploration5 - Sneaking Around | carte : Tour des Templates (C++) · Cité Engloutie (C) |
-| `tropical.mp3` | Exploration6 - Tropical Island | carte : Port des Conteneurs (C++) · Lagon de Printf (C) |
+| `mines.mp3` | Exploration3 - Tha'el Mines | carte : Grottes des Pointeurs (C++) · Grottes du Tas (C) · Cascades des Exceptions (Python) · Salle des Moules (Rust) |
+| `nights.mp3` | Exploration4 - Prairie Nights | carte : Forêt des Fonctions (C++) · Forêt de Varech (C) · Canopée des Listes (Python) |
+| `sneaking.mp3` | Exploration5 - Sneaking Around | carte : Tour des Templates (C++) · Cité Engloutie (C) · Village des Dictionnaires (Python) |
+| `tropical.mp3` | Exploration6 - Tropical Island | carte : Port des Conteneurs (C++) · Lagon de Printf (C) · Clairière des Variables (Python) |
 | `evil.mp3` | Evil1 - Ancient Evil Awakens | carte : Volcan du C++ Moderne (C++) · Cheminées des Bits (C) |
-| `catacombs.mp3` | Evil2 - Catacombs | carte : Épave des Pointeurs (C) |
-| `apocalypse.mp3` | Evil3 - Apocalypse | boss final des deux cartouches |
-| `witch.mp3` | Evil4 - Witch's Lair | carte : Marais de l’Héritage (C++) |
-| `whispers.mp3` | Evil5 - Whispers From Beyond | carte : Fosse du Noyau (C) |
+| `catacombs.mp3` | Evil2 - Catacombs | carte : Épave des Pointeurs (C) · Ruines des Fonctions (Python) |
+| `apocalypse.mp3` | Evil3 - Apocalypse | boss final (C++, C et Python) |
+| `witch.mp3` | Evil4 - Witch's Lair | carte : Marais de l’Héritage (C++) · Temple des Objets (Python) |
+| `whispers.mp3` | Evil5 - Whispers From Beyond | carte : Fosse du Noyau (C) · Sanctuaire du Zen (Python) |
 
 ### Musiques de la forge (cartouche Rust)
 

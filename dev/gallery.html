@@ -16,8 +16,8 @@
     await loadArt();
     const row = (t) => { document.body.append(Object.assign(document.createElement('h2'), { textContent: t })); return document.body.appendChild(document.createElement('section')); };
     const fig = (r, e, t) => { const f = document.createElement('figure'); f.append(e, Object.assign(document.createElement('figcaption'), { textContent: t })); r.append(f); };
-    for (const d of ['cpp', 'c', 'commun']) { const r = row(`Dessins : ${d}`); for (const k of files.filter((f) => f.startsWith(d + '/'))) fig(r, artImg(k, 220, 180), k); }
-    const r = row('Bugs (anciens dessins tant que la zone n’est pas redessinée)');
+    for (const d of ['cpp', 'c', 'rs', 'py', 'js', 'commun']) { const r = row(`Dessins : ${d}`); for (const k of files.filter((f) => f.startsWith(d + '/'))) fig(r, artImg(k, 220, 180), k); }
+    const r = row('Bugs, tels que le jeu les affiche');
     for (const m of MONSTERS) fig(r, monsterImage(m, 130, 130), m.id);
   </script>
 </body>

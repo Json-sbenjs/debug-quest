@@ -10,5 +10,5 @@ await Promise.all(['cpp','c','rs','py','js'].map(async L=>{const p=await entrer(
  r.push((ok?'ok':'ECHEC')+' réponse à la souris');await pret();
  await K('Escape');await sleep(500);r.push((await V(()=>/Fuir/.test(document.body.innerText))?'ok':'ECHEC')+' question fuite');await K('ArrowLeft');await sleep(150);if(!await V(()=>/FUIR/.test([...document.querySelectorAll('.opt.sel')].pop()?.textContent??'')))await K('ArrowUp');await sleep(100);await K('Enter');await sleep(2000);r.push((await p.$('.map-info')?'ok':'ECHEC')+' fuite '+await V(()=>dq.audio.fileKey));
  // mode large : une question à long programme par zone
- for(let z=1;z<9;z++){await p.evaluate(z=>dq.battle(z+'-2'),z);await sleep(1100);await pret();await V(()=>{const s=dq.director.current;s.root.dataset.mode==='wide'||s.mode(true,'wide','',336);s.fitMon()});await sleep(200);await p.screenshot({path:`audit/w-${L}-${z}.png`})}
+ for(let z=1;z<9;z++){await p.evaluate(z=>dq.battle(z+'-2'),z);await sleep(1100);await pret();await V(()=>{const s=dq.director.current;s.root.dataset.mode==='wide'||s.mode(true,'wide','',336);s.fitMon()});await sleep(200);await p.screenshot({path:`sorties/w-${L}-${z}.png`})}
  console.log(L,r.join(' | '),p.errs.length?p.errs:'0 erreur');await p.close()}));await b.close();

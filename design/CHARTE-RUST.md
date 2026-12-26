@@ -1,7 +1,6 @@
 # Charte — Rust, La Forge du Borrow Checker
 
 **Idée : la chaleur montre la possession.** Il fait nuit, tout est en fonte froide ; seul ce qui est chaud éclaire. Blanc = possédé, orange = prêté, gris = donné. Inspirations : *Noita* (métal simulé grain par grain), *Dome Keeper*.
-Pilotes validés le 23 décembre 2026 : `pilotes/pilote-rust-combat.gif`, `pilotes/pilote-rust-boss.gif`.
 
 ## Rampes (de l'ombre à la lumière)
 | Usage | Teintes |
@@ -13,16 +12,16 @@ Pilotes validés le 23 décembre 2026 : `pilotes/pilote-rust-combat.gif`, `pilot
 
 Chaque zone a **sa** matière froide pour le décor ; les deux rampes chaudes ne changent jamais.
 
-| Zone | Décor | État |
-|---|---|---|
-| 1, Cour du Forgeron | ardoise violette sous la lune, `ARDOISE` (`#07070e` → `#d0cce0`) | validée |
-| 2, Fonderie | acier bleu, `ACIER` | faite, à valider |
-| 3, Atelier des Prêts | vert-de-gris, `VERDET` : casiers, comptoir de prêts enchaînés | faite, à valider |
-| 4, Salle des Moules | sable, `SABLE` : niches à moules, une étiquetée `None` | faite, à valider |
-| 5, Quai des Rebuts | bleu marine, `MARINE` : scories à la mer, phare, chaland de ferraille | faite, à valider |
-| 6, Galerie des Engrenages | vert olive, `OLIVE` : mur de roues qui s'engrènent, chaîne que personne ne tire | faite, à valider |
-| 7, Horloge des Durées | gris argent, `ARGENT` : cadran vu de dos, neige, trois poids blanc, orange, gris | faite, à valider |
-| 8, Cœur du Réacteur | prune, `PRUNE_` : colonne de plasma, porte ronde `unsafe` | faite, à valider |
+| Zone | Décor |
+|---|---|
+| 1, Cour du Forgeron | ardoise violette sous la lune, `ARDOISE` (`#07070e` → `#d0cce0`) |
+| 2, Fonderie | acier bleu, `ACIER` |
+| 3, Atelier des Prêts | vert-de-gris, `VERDET` : casiers, comptoir de prêts enchaînés |
+| 4, Salle des Moules | sable, `SABLE` : niches à moules, une étiquetée `None` |
+| 5, Quai des Rebuts | bleu marine, `MARINE` : scories à la mer, phare, chaland de ferraille |
+| 6, Galerie des Engrenages | vert olive, `OLIVE` : mur de roues qui s'engrènent, chaîne que personne ne tire |
+| 7, Horloge des Durées | gris argent, `ARGENT` : cadran vu de dos, neige, trois poids blanc, orange, gris |
+| 8, Cœur du Réacteur | prune, `PRUNE_` : colonne de plasma, porte ronde `unsafe` |
 
 ## Les bêtes de la zone 1
 Chacune est un **outil de forge**, et son animation rejoue l'erreur.
@@ -117,7 +116,7 @@ Le décor aussi parle de possession : les moules défilent et passent du blanc �
 ## Règles
 1. **Les yeux d'un bug sont des trous sur la braise.** Les personnages vivants (Maître Pince) ont de vrais yeux blancs. Chaque bug a son regard : inquiet, las, fou, louche.
 2. **La couleur chaude a un sens** : elle marque une valeur vivante, un œil ou un feu. Jamais un simple ornement.
-3. **Un petit bug fait la moitié d'un boss** : 210 × 170 pixels de dessin au plus. Un boss tient dans 300 × 304, **ombre et marge du bas (3e valeur de `G`) comprises**, sinon le jeu le réduit de moitié. Vérifier avec `taille.mjs`.
+3. **Un petit bug fait la moitié d'un boss** : 210 × 170 pixels de dessin au plus. Un boss tient dans 300 × 304, **ombre et marge du bas (3e valeur de `G`) comprises**, sinon le jeu le réduit de moitié. Vérifier avec `design/tests/tailles.mjs rs 1`.
 4. Le grain est fixe à l'écran, la texture suit la pièce. Pas de dégradé lisse.
 5. Une ombre sous chaque bête (`ombre`), les pieds sur les pavés. En Rust, le sol du décor porte tout le monde : pas de rocher, seulement la corniche `m-corN`.
 6. **Interface** : plaques de fonte, filet clair en haut et sombre en bas. La réponse choisie est chauffée au jaune.
@@ -133,7 +132,7 @@ Les règles communes (pixel de 2 px, Departure Mono, lisibilité du code, person
    Un mot froid se lit clair sur un fond creusé (`creux`, puis `clair(s, s.grave(…))`), jamais gris sur gris.
 4. Relire avec `planche_test(fonction, 'sortie.png')`, puis `../.venv/bin/python exporter.py ../../src/art/px rs2` depuis `design/pixel`.
 5. Brancher : biome dans `types.ts`, `tiles.ts` et `backdrops.ts` (`SCENES` et `NEUFS`), bugs dans `monsters.ts` (`pack: 'rs'`, `floor: true`), `biome` de la zone, `m-bossN` et `m-corN`.
-6. Aperçu animé : `apercu_zone.py rs d-fonderie r_fondeur ../pilotes/zone2-rust.gif r_moved r_copie r_rebut r_utf8`.
+6. Aperçu animé : `apercu_zone.py rs d-fonderie r_fondeur zone2-rust.gif r_moved r_copie r_rebut r_utf8`.
 
 ## La voix de Maître Pince
 Il commence par « Refusé. », décrit ce qu'on voit, puis donne la réparation. Phrases courtes, aucune félicitation. Escarbille vend chaque chose une seule fois et ne se souvient plus de ce qui est vendu. L'Enclume dit « Pousse. ».

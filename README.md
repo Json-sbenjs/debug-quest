@@ -37,13 +37,14 @@ des **musiques et bruitages libres de droits** (licence CC0, de Juhani Junkala e
 
 ### Option 1 : sans rien installer
 
-Ouvre **`debug-quest.html`** (à la racine de ce dossier) dans ton navigateur (Chrome, Firefox, Edge…). C’est le jeu complet dans un seul fichier, qui marche même hors-ligne.
+Ouvre **`debug-quest.html`** (à la racine de ce dossier) dans ton navigateur (Chrome, Firefox, Edge…). C’est le jeu complet dans un seul fichier (environ 60 Mo, musiques comprises), qui marche même hors-ligne. Sur GitHub : ouvre le fichier, puis bouton de téléchargement (« Download raw file »).
 
 ### Option 2 : en local avec Node.js (développement)
 
-Il faut Node.js 18 ou plus récent.
+Il faut Node.js 20.19 ou plus récent (ou 22.12 et plus).
 
 ```bash
+git clone https://github.com/Json-sbenjs/debug-quest.git
 cd debug-quest
 npm install
 npm start          # ouvre http://localhost:5173
@@ -53,7 +54,7 @@ Autres commandes :
 
 ```bash
 npm run build          # version de production dans dist/
-npm run build:single   # un seul fichier HTML dans dist-single/index.html
+npm run build:single   # un seul fichier HTML dans dist-single/index.html (à copier dans debug-quest.html pour le livrer)
 npm run preview        # sert la version de production
 npm run typecheck      # vérification TypeScript
 npm run verify         # vérifie les 1 450 questions avec g++, gcc, rustc, python3 et node (voir plus bas)
@@ -170,7 +171,7 @@ Le moteur ne dépend d’aucun langage. Une cartouche est un objet `LanguagePack
 1. Crée `src/content/go/` (par exemple) avec tes zones (copie la structure de `src/content/c/z1.ts`).
 2. Chaque zone a un biome, une étiquette facultative (`tag`, ex. « −300 m »), 4 niveaux et 1 boss. Chaque niveau a une leçon (pages de texte et de code), un objectif (`goal`), des monstres et des questions.
 3. Fournis une coloration syntaxique (`HighlightDef`), comme `C_HIGHLIGHT` dans `src/engine/highlight.ts`.
-4. Donne-lui un **habillage** (`theme`) pour qu’elle ait sa propre histoire : mentor et marchand (`portrait` : `duck`, `ram`, `octo`, `crab`), style du héros, musiques (`bgm` : une piste par zone pour la carte et les combats, boss, boss final, boutique ; `music` : pistes du synthé), noms et icônes des objets, couleurs du liquide de la carte, style des châteaux et de la boutique, commande de compilation affichée dans le terminal, crédits et astuces de game over.
+4. Donne-lui un **habillage** (`theme`) pour qu’elle ait sa propre histoire : mentor et marchand (`portrait` : `duck`, `ram`, `octo`, `crab`, `pince`, `escarbille`, `python`, `parrot`, `owl`, `pigeon` ; pour en ajouter un : `NPC_ART` dans `src/art/sprites.ts` et `WHO` dans `src/ui/widgets.ts`), style du héros, musiques (`bgm` : une piste par zone pour la carte et les combats, boss, boss final, boutique ; `music` : pistes du synthé), noms et icônes des objets, couleurs du liquide de la carte, style des châteaux et de la boutique, commande de compilation affichée dans le terminal, crédits et astuces de game over.
 5. Ajoute tes monstres dans `src/art/monsters.ts` avec `pack: 'go'`, et leur dessin dans `src/art/px/go/<id>.png` (voir les chartes ; sans planche, un pixel art procédural prend le relais) : le Bugdex n’affiche que ceux de la cartouche en cours. 17 archétypes procéduraux sont disponibles (slime, fantôme, chauve-souris, insecte, ver, golem, crâne, œil, méduse, poisson, crabe, poisson-globe, baudroie, calmar, coquillage, raie, cristal).
 6. Ajoute ta cartouche dans `src/content/index.ts`.
 
@@ -187,22 +188,40 @@ src/
   main.ts                 point d'entrée (+ outils de debug dans la console : window.dq)
   engine/                 boucle, scènes, entrées clavier/manette, moteur audio (fichiers + synthé), coloration
   audio/                  musiques (music/*.mp3) et bruitages (sfx/*.wav) libres de droits, voir CREDITS-AUDIO.md
-  art/                    dessins : px/ (planches animées), px.ts (chargement et tracé), anciens monstres et décors
-  game/                   état et sauvegarde, génération de la carte, habillage de la cartouche (theme.ts)
+  art/                    dessins : px/ (planches animées), px.ts (chargement et tracé), monstres, décors de combat, sols de la carte
+  game/                   état et sauvegarde, cartes (pixelmap.ts, junglemap.ts pour Python, skymap.ts pour JavaScript), habillage (theme.ts)
   ui/                     fenêtres, dialogues machine à écrire, menus, vue de code
   scenes/                 titre, nom, cartouches, carte, combat, questions, leçons, boutique, pause, fin
-  content/                cartouches : types, aides d'écriture, cpp/, c/, rs/ et py/ (z1.ts … z8.ts dans chacun)
+  content/                cartouches : types, aides d'écriture, cpp/, c/, rs/, py/ et js/ (z1.ts … z8.ts dans chacun)
   styles/                 mise en page, et skins.css : l’habillage de chaque cartouche
-design/                   chartes graphiques, pixel/ (scripts Python qui dessinent les planches), tests/ (contrôles dans Chrome) ; recherches et essais restent hors du dépôt
-                          (archives : src-pixel-avant-refonte = jeu d’origine, src-vectoriel-zone1 et atelier/ = essai vectoriel abandonné)
+design/
+  CHARTE-*.md             règles graphiques de chaque cartouche
+  pixel/                  scripts Python qui dessinent les planches de src/art/px
+  tests/                  contrôles du jeu dans Chrome, voir design/tests/README.md
+debug-quest.html          le jeu complet en un seul fichier
 scripts/verify.ts         vérification des questions avec g++, gcc, rustc, python3 et node
 dev/gallery.html          galerie de tous les sprites (npm start puis /dev/gallery.html)
 ```
 
+### Redessiner une planche
+
+Les images de `src/art/px/` sont produites par les scripts de `design/pixel/` (Python 3 ; `gcc` en plus pour la forge du Rust) :
+
+```bash
+cd design
+python3 -m venv .venv && .venv/bin/pip install pillow numpy scipy fonttools brotli
+cd pixel
+../.venv/bin/python exporter.py ../../src/art/px js/js_index   # une planche (sans nom : toutes)
+```
+
+### Tester le jeu dans Chrome
+
+`design/tests/` joue au vrai jeu dans Chrome : marche sur les cartes, combats, boutique, sauvegarde, débordements. Mode d’emploi : `design/tests/README.md`.
+
 ### Outils de debug (console du navigateur)
 
 ```js
-dq.game.lang = 'c'               // choisit la cartouche (après une nouvelle partie)
+dq.game.lang = 'c'               // choisit la cartouche : 'cpp', 'c', 'rs', 'py' ou 'js' (après une nouvelle partie)
 dq.battle('3-B')                 // lance directement un niveau
 dq.battle('1-1', 'c-1-1-d')      // … en commençant par une question précise
 dq.unlockAll()                   // débloque tous les niveaux
@@ -213,6 +232,8 @@ dq.map()                         // retour à la carte
 
 - Code, dessins, synthé chiptune et contenu : Claude (Anthropic)
 - Musiques et bruitages : **Juhani Junkala** (https://juhanijunkala.com/), licence CC0
-- Musiques de la forge (Rust) : **MintoDog**, **tamesu**, **Spring Spring**, **iamoneabe**, **HydroGene** et **Ruskerdax**, licence CC0 — détail fichier par fichier dans `CREDITS-AUDIO.md`
+- Musiques de la forge (Rust) : **MintoDog**, **tamesu**, **Spring Spring**, **iamoneabe**, **HydroGene** et **Ruskerdax**, licence CC0
+- Musiques du ciel (JavaScript) : **Aureolus_Omicron**, **bertsz**, **KiluaBoy**, **MintoDog**, **HydroGene**, **Emma_MA** et **Juhani Junkala**, licence CC0
+- Détail des sons, fichier par fichier : `CREDITS-AUDIO.md`
 - Polices : *Departure Mono* (Helena Zhang) et *IBM Plex Mono* (IBM), sous licence SIL Open Font License
 - Construit avec TypeScript et Vite

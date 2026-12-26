@@ -1,7 +1,6 @@
 # Charte — C, Les Abysses du Malloc
 
 **Idée : le noir d'abord, la créature est la lampe.** On ne voit que ce que la lumière touche. Inspiration validée : *ANIMAL WELL* (obscurité, lueurs, tramage).
-Pilote : `pilotes/pixel2-abysses.png`.
 
 ## Rampes de lumière (du noir à la lumière)
 | Usage | Teintes |
@@ -36,7 +35,7 @@ Les rampes sont dans `outils_c.py`, et recopiées dans `src/art/tiles.ts` (`ramp
 5. Le caractère fait partie du corps : tentacules en `printf`, `3` sur la grosse pince, `0x7F` sur l'étiquette.
 6. **Interface** : bloc noir, filet bleu `#16408c` de 2 px. La réponse choisie est violette, cernée de rose.
 
-## Règles communes aux deux cartouches
+## Règles communes à toutes les cartouches
 - **Un pixel de dessin = 2 px à l'écran** (grille de 640 × 360). Jamais d'agrandissement non entier, sauf pour les vignettes du Bugdex.
 - **Police : Departure Mono**, nette à 11, 22, 33, 44 px (16,5 px pour les textes longs). Pas de gras : on accentue par la couleur. Sous 16,5 px, le code passe en IBM Plex Mono.
 - **Le code et les réponses restent toujours lisibles** : blocs presque opaques, texte clair.

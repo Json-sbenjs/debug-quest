@@ -1,3 +1,4 @@
+// Affiche chaque question et son explication, et mesure tout ce qui déborde.  node questions.mjs js
 import {open,page,setup,sleep} from './lib.mjs';
 const b=await open(); const res=[]; const errs=[];
 const L=process.argv[2]; const jobs=[]; for(let z=1;z<=8;z++) for(const n of ['1','2','3','4','B']) jobs.push([L,z+'-'+n]);
@@ -21,4 +22,4 @@ const Q=res.filter(r=>r.ph==='Q'); console.log('questions',new Set(Q.map(r=>r.l+
 console.log('débordements',res.filter(r=>r.bad?.length).length); res.filter(r=>r.bad?.length).slice(0,25).forEach(r=>console.log(r.l,r.id,r.ph,r.cls,r.mode,r.fs,r.bad.join(' ; ')));
 console.log('incomplets',res.filter(r=>r.err)); console.log('sans trou visible',Q.filter(r=>!r.blank).map(r=>r.id));
 const c={}; for(const r of res.filter(r=>r.cls)) {const key=r.ph+' '+r.mode+' '+r.cls.replace('q-host','').trim()+' '+r.fs; c[key]=(c[key]||0)+1} console.log(Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x.join(': ')).join('\n')); 
-import fs from 'fs'; fs.writeFileSync(`sweep-${L}.json`,JSON.stringify(res));
+import fs from 'fs'; fs.writeFileSync(`sorties/questions-${L}.json`,JSON.stringify(res));

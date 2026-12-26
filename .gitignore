@@ -2,4 +2,9 @@ node_modules/
 dist/
 dist-single/
 *.log
+__pycache__/
+.venv/
+.export.lock
+design/tests/sorties/
+design/tests/package-lock.json
 *.whl
